@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无人机专业英语 · 样章 | Technical Presentations 技术方案讲解</title>
+<style>
+/* ========== 全局变量 ========== */
+:root {
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-dark: #1e40af;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ========== 顶部导航 ========== */
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 0 24px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.top-bar .logo { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.top-bar .logo span { font-size: 12px; opacity: 0.8; font-weight: 400; }
+.top-bar .progress-bar { width: 200px; height: 6px; background: rgba(255,255,255,0.3); border-radius: 3px; overflow: hidden; }
+.top-bar .progress-fill { height: 100%; background: #fff; border-radius: 3px; transition: width 0.5s ease; width: 0%; }
+.top-bar .progress-text { font-size: 12px; opacity: 0.9; }
+.top-bar .badge { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+
+/* ========== 侧边栏 ========== */
+.sidebar {
+  position: fixed; top: 56px; left: 0; bottom: 0; width: 280px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 0;
+  z-index: 50;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.nav-group { margin-bottom: 8px; }
+.nav-group-title {
+  font-size: 11px; font-weight: 700; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 8px 24px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+.nav-item:hover { background: var(--primary-light); color: var(--primary); }
+.nav-item.active { background: var(--primary-light); color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+.nav-item.locked { color: var(--text-light); cursor: not-allowed; opacity: 0.5; }
+.nav-item .lock-icon { font-size: 12px; margin-left: auto; }
+.nav-item .section-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.nav-item.active .section-num { background: var(--primary); color: #fff; }
+.nav-item.completed .section-num { background: var(--success); color: #fff; }
+
+/* ========== 主内容区 ========== */
+.main-content {
+  margin-left: 280px;
+  margin-top: 56px;
+  padding: 40px 48px 80px;
+  max-width: 900px;
+}
+
+.section {
+  display: block;
+  animation: fadeIn 0.5s ease;
+  padding-top: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+.section:last-child { border-bottom: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 章节标题 ========== */
+.chapter-header {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.chapter-header::after {
+  content: '';
+  position: absolute; right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.chapter-header .chapter-label { font-size: 13px; opacity: 0.8; margin-bottom: 8px; letter-spacing: 1px; }
+.chapter-header h1 { font-size: 28px; margin-bottom: 8px; }
+.chapter-header .subtitle { font-size: 15px; opacity: 0.9; }
+.chapter-header .meta-tags { display: flex; gap: 12px; margin-top: 16px; }
+.chapter-header .meta-tag {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ========== 学习目标卡片 ========== */
+.objective-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.objective-card h3 {
+  font-size: 18px; color: var(--primary);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.objective-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.objective-item {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  border-left: 4px solid var(--primary);
+}
+.objective-item .obj-icon { font-size: 24px; margin-bottom: 8px; }
+.objective-item .obj-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.objective-item .obj-text { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+/* ========== 板块标题 ========== */
+.block-title {
+  display: flex; align-items: center; gap: 12px;
+  margin: 40px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.block-title .block-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700;
+}
+.block-title h2 { font-size: 22px; }
+.block-title .block-sub { font-size: 13px; color: var(--text-light); }
+
+/* ========== 环节标题 ========== */
+.section-title {
+  font-size: 18px;
+  color: var(--text);
+  margin: 28px 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary);
+}
+.section-title .icon { font-size: 20px; }
+
+/* ========== 场景导入 ========== */
+.scenario-card {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 24px;
+}
+.scenario-card .scenario-badge {
+  display: inline-block;
+  background: var(--primary); color: #fff;
+  padding: 4px 14px; border-radius: 20px;
+  font-size: 12px; margin-bottom: 12px;
+}
+.scenario-card h4 { font-size: 16px; margin-bottom: 12px; color: var(--primary-dark); }
+.scenario-card p { font-size: 14px; line-height: 1.8; margin-bottom: 12px; }
+.scenario-card .discussion-box {
+  background: #fff; border-radius: var(--radius-sm);
+  padding: 16px; margin-top: 16px;
+  border: 1px dashed var(--primary);
+}
+.scenario-card .discussion-box .q-label { font-weight: 700; color: var(--primary); font-size: 13px; margin-bottom: 8px; }
+.discussion-input {
+  width: 100%; min-height: 60px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px; resize: vertical;
+  font-family: inherit;
+}
+.discussion-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+/* ========== 课文阅读 ========== */
+.reading-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.reading-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.reading-toolbar .toolbar-left { display: flex; align-items: center; gap: 12px; }
+.reading-toolbar .word-count { font-size: 12px; color: var(--text-light); }
+.audio-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 20px;
+  padding: 6px 16px; font-size: 13px;
+  cursor: pointer; transition: all 0.2s;
+}
+.audio-btn:hover { background: var(--primary-dark); }
+.audio-btn.playing { background: var(--danger); }
+.audio-btn svg { width: 16px; height: 16px; }
+
+.reading-text {
+  font-size: 15px; line-height: 2;
+  text-align: justify;
+}
+.reading-text p { margin-bottom: 14px; }
+.reading-text .keyword {
+  background: var(--accent-light);
+  padding: 1px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  border-bottom: 2px solid var(--accent);
+  transition: all 0.2s;
+}
+.reading-text .keyword:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.keyword-tooltip {
+  display: none;
+  position: absolute;
+  background: var(--text);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  z-index: 1000;
+  max-width: 250px;
+  box-shadow: var(--shadow-lg);
+}
+.reading-text .vocab-highlight {
+  color: var(--primary-dark);
+  font-weight: 600;
+  border-bottom: 1px dotted var(--primary);
+  cursor: help;
+}
+
+/* ========== 术语卡片库 ========== */
+.flashcard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.flashcard {
+  perspective: 1000px;
+  height: 180px;
+  cursor: pointer;
+}
+.flashcard-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.flashcard-front {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+}
+.flashcard-back {
+  background: var(--card-bg);
+  color: var(--text);
+  transform: rotateY(180deg);
+  border: 2px solid var(--primary-light);
+}
+.flashcard-front .term-en { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.flashcard-front .term-phonetic { font-size: 13px; opacity: 0.8; }
+.flashcard-front .flip-hint { font-size: 11px; opacity: 0.6; margin-top: auto; }
+.flashcard-back .term-cn { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+.flashcard-back .term-example { font-size: 12px; color: var(--text-light); font-style: italic; line-height: 1.5; }
+.flashcard-back .term-audio { margin-top: 8px; }
+.flashcard-back .term-audio button {
+  background: var(--primary-light); border: none;
+  border-radius: 50%; width: 32px; height: 32px;
+  cursor: pointer; color: var(--primary); font-size: 14px;
+}
+
+/* ========== 互动练习通用 ========== */
+.exercise-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.exercise-card .ex-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.exercise-card .ex-title { font-size: 16px; font-weight: 600; }
+.exercise-card .ex-type {
+  background: var(--primary-light); color: var(--primary);
+  padding: 3px 12px; border-radius: 20px; font-size: 12px;
+}
+.exercise-card .ex-instruction {
+  font-size: 13px; color: var(--text-light);
+  margin-bottom: 20px; padding: 10px 14px;
+  background: var(--bg); border-radius: var(--radius-sm);
+}
+
+/* ========== 词汇匹配练习 ========== */
+.matching-exercise { display: flex; gap: 32px; flex-wrap: wrap; }
+.matching-column { flex: 1; min-width: 250px; }
+.matching-column h5 { font-size: 14px; margin-bottom: 12px; color: var(--text-light); }
+.match-item {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.match-item:hover { border-color: var(--primary); background: var(--primary-light); }
+.match-item.selected { border-color: var(--primary); background: var(--primary-light); }
+.match-item.matched { border-color: var(--success); background: var(--success-light); cursor: default; }
+.match-item.wrong { border-color: var(--danger); background: var(--danger-light); animation: shake 0.3s; }
+.match-item .match-letter {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--border); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.match-item.matched .match-letter { background: var(--success); color: #fff; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* ========== 选择题 ========== */
+.quiz-question { margin-bottom: 24px; }
+.quiz-question .q-text { font-size: 15px; margin-bottom: 14px; font-weight: 500; }
+.quiz-question .q-num {
+  display: inline-flex; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--primary);
+  color: #fff; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; margin-right: 8px;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+.quiz-option:hover { border-color: var(--primary); background: var(--primary-light); }
+.quiz-option.selected { border-color: var(--primary); background: var(--primary-light); }
+.quiz-option.correct { border-color: var(--success); background: var(--success-light); }
+.quiz-option.incorrect { border-color: var(--danger); background: var(--danger-light); }
+.quiz-option .option-letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.quiz-option.correct .option-letter { background: var(--success); color: #fff; border-color: var(--success); }
+.quiz-option.incorrect .option-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+.quiz-feedback {
+  margin-top: 10px; padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px; display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: var(--success-light); color: var(--success); }
+.quiz-feedback.incorrect { background: var(--danger-light); color: var(--danger); }
+
+/* ========== 填空题 ========== */
+.cloze-text { font-size: 15px; line-height: 2.2; margin-bottom: 16px; }
+.cloze-blank {
+  display: inline-block;
+  min-width: 120px;
+  border: 2px solid var(--border);
+  border-bottom: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 2px 10px;
+  margin: 0 4px;
+  text-align: center;
+  font-size: 14px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cloze-blank:focus { outline: none; border-color: var(--primary); background: #fff; }
+.cloze-blank.filled { background: var(--primary-light); border-color: var(--primary); }
+.cloze-blank.correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+.cloze-blank.incorrect { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+.cloze-word-bank {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 16px; padding: 16px;
+  background: var(--bg); border-radius: var(--radius-sm);
+}
+.cloze-word {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.cloze-word:hover { border-color: var(--primary); background: var(--primary-light); }
+.cloze-word.used { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+.cloze-hint-btn {
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 20px;
+  padding: 4px 12px; font-size: 12px;
+  cursor: pointer; transition: all 0.2s;
+}
+
+/* ========== 句型操练 ========== */
+.drill-card {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--accent);
+}
+.drill-pattern {
+  font-size: 15px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.drill-pattern .pattern-label { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.drill-pattern .pattern-text { font-size: 14px; }
+.drill-pattern .pattern-text .slot {
+  display: inline-block;
+  background: var(--accent-light);
+  padding: 1px 8px; border-radius: 4px;
+  border: 1px dashed var(--accent);
+  font-weight: 600;
+}
+.drill-select {
+  width: 100%; padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px; margin-bottom: 8px;
+  cursor: pointer;
+}
+.drill-select:focus { outline: none; border-color: var(--primary); }
+.drill-result {
+  padding: 12px 16px;
+  background: var(--success-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px; color: var(--success);
+  display: none;
+}
+.drill-result.show { display: block; }
+
+/* ========== 角色扮演 ========== */
+.roleplay-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.roleplay-scenario {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.roleplay-scenario h5 { font-size: 14px; margin-bottom: 8px; color: #92400e; }
+.roleplay-scenario p { font-size: 13px; color: #78350f; line-height: 1.7; }
+
+.dialogue-builder { margin-bottom: 20px; }
+.dialogue-line {
+  display: flex; gap: 12px; margin-bottom: 16px;
+  align-items: flex-start;
+}
+.dialogue-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.dialogue-avatar.sales { background: var(--primary-light); }
+.dialogue-avatar.customer { background: var(--accent-light); }
+.dialogue-content { flex: 1; }
+.dialogue-name { font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-light); }
+.dialogue-bubble {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+.dialogue-bubble .blank-slot {
+  display: inline-block;
+  min-width: 100px;
+  border: 2px dashed var(--primary);
+  border-radius: 4px;
+  padding: 1px 8px;
+  margin: 0 2px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.dialogue-options {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 8px;
+}
+.dialogue-option {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dialogue-option:hover { background: var(--primary); color: #fff; }
+.dialogue-option.used { opacity: 0.3; cursor: not-allowed; }
+
+/* ========== 案例分析 ========== */
+.case-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.case-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.case-badge {
+  background: var(--success); color: #fff;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 12px;
+}
+.case-content { font-size: 14px; line-height: 1.9; }
+.case-content p { margin-bottom: 12px; }
+.case-specs {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 12px; margin: 16px 0;
+}
+.case-spec-item {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  border-left: 3px solid var(--primary);
+}
+.case-spec-item .spec-label { font-size: 12px; color: var(--text-light); }
+.case-spec-item .spec-value { font-size: 14px; font-weight: 600; }
+.case-questions { margin-top: 20px; }
+.case-question {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.case-question .q-label { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+.case-question textarea {
+  width: 100%; min-height: 60px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px; resize: vertical;
+  font-family: inherit;
+}
+
+/* ========== 拖拽连线题 ========== */
+.case-match-wrap { margin-top: 24px; }
+.match-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+}
+.match-container {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 24px;
+  align-items: start;
+}
+.match-grid { display: flex; flex-direction: column; gap: 14px; }
+.match-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+.match-label-col {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  background: linear-gradient(135deg, var(--success), #10b981);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 16px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+.match-label-col span {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.match-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  align-items: center;
+  transition: all 0.2s;
+}
+.match-card.correct { border-color: var(--success); background: var(--success-light); }
+.match-card.wrong { border-color: var(--danger); background: var(--danger-light); }
+.match-card img {
+  width: 130px; height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.match-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.match-info { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.match-drop {
+  min-height: 36px;
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex; align-items: center;
+  background: var(--bg);
+  transition: all 0.2s;
+}
+.match-drop.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.match-drop.has-value {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-light);
+  padding: 0;
+}
+.match-drop-placeholder {
+  color: var(--text-light);
+  font-size: 12px;
+  font-style: italic;
+}
+.match-options-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  position: sticky;
+  top: 80px;
+}
+.match-options-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.match-options {
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.match-option {
+  background: linear-gradient(135deg, var(--accent), #fb923c);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(245,158,11,0.25);
+}
+.match-option:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(245,158,11,0.35); }
+.match-option:active { cursor: grabbing; transform: scale(0.98); }
+.match-option.dragging { opacity: 0.5; }
+.match-option.placed { background: var(--primary); cursor: pointer; }
+.match-option.placed:hover { background: var(--primary-dark); }
+.match-actions {
+  display: flex; justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.match-btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all 0.2s;
+}
+.match-btn:hover { background: var(--bg); }
+.match-btn.primary {
+  background: linear-gradient(135deg, var(--success), #10b981);
+  color: #fff;
+  border-color: transparent;
+}
+.match-btn.primary:hover { box-shadow: 0 4px 8px rgba(22,163,74,0.3); }
+.match-tip {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+@media (max-width: 768px) {
+  .match-container { grid-template-columns: 1fr; }
+  .match-options-panel { position: static; }
+  .match-row { grid-template-columns: 80px 1fr; }
+  .match-card { grid-template-columns: 1fr; }
+  .match-card img { width: 100%; height: 120px; }
+}
+
+/* ========== 能力提升模块 ========== */
+.enhancement-tabs {
+  display: flex; gap: 4px; margin-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+}
+.enhancement-tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-light);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  margin-bottom: -2px;
+}
+.enhancement-tab:hover { color: var(--primary); }
+.enhancement-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.enhancement-content { display: none; }
+.enhancement-content.active { display: block; }
+
+.grammar-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.grammar-box h5 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+.grammar-box p { font-size: 13px; color: #78350f; line-height: 1.8; }
+.grammar-box .example { font-style: italic; color: var(--text); margin-top: 8px; }
+
+/* ========== 思政融入 ========== */
+.ideology-card {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid #fecaca;
+  margin-bottom: 24px;
+}
+.ideology-card h4 { color: #991b1b; font-size: 16px; margin-bottom: 12px; }
+.ideology-card p { font-size: 14px; color: #7f1d1d; line-height: 1.9; }
+
+/* ========== 底部导航 ========== */
+.section-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 40px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+}
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+.nav-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.nav-btn.primary:hover { background: var(--primary-dark); }
+.nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ========== 积分/反馈 ========== */
+.points-display {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--card-bg);
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  border: 3px solid var(--accent);
+}
+.points-display .points-num { font-size: 18px; font-weight: 700; color: var(--accent); }
+.points-display .points-label { font-size: 9px; color: var(--text-light); }
+
+.toast {
+  position: fixed; top: 80px; right: 24px;
+  background: var(--success);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  z-index: 300;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+}
+.toast.show { transform: translateX(0); }
+.toast.error { background: var(--danger); }
+
+/* ========== 视听输入：真实视频 + 同步脚本 ========== */
+.video-frame { margin-bottom: 20px; }
+.video-frame video {
+  width: 100%; display: block; border-radius: var(--radius);
+  background: #000; box-shadow: var(--shadow);
+}
+.video-hint {
+  font-size: 12px; color: var(--text-light); margin-top: 10px;
+  background: var(--primary-light); border-radius: var(--radius-sm);
+  padding: 8px 12px; line-height: 1.6;
+}
+#videoSubtitle {
+  margin-top: 12px; padding: 12px 16px;
+  background: #1e293b; border-radius: var(--radius-sm);
+  color: #fff; font-size: 14px; line-height: 1.6;
+  min-height: 48px; display: none;
+}
+#videoSubtitle .sub-cn { display: block; color: #cbd5e1; font-size: 12px; margin-top: 3px; }
+.script-box {
+  font-size: 13px; color: var(--text-light); background: var(--bg);
+  border-radius: var(--radius-sm); padding: 16px; margin-top: 4px;
+}
+.script-box > strong { color: var(--text); }
+.script-note { font-size: 12px; margin: 6px 0 12px; }
+.script-line {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  border-left: 3px solid transparent; cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.script-line + .script-line { border-top: 1px solid var(--border); }
+.script-line:hover { background: var(--card-bg); }
+.script-line.active { background: var(--accent-light); border-left-color: var(--accent); }
+.script-time {
+  flex: 0 0 52px; font-size: 11px; font-family: Consolas, Monaco, monospace;
+  color: var(--primary-dark); background: var(--primary-light);
+  border-radius: 4px; padding: 2px 6px; text-align: center; margin-top: 3px;
+}
+.script-en { color: var(--text); line-height: 1.7; font-size: 13.5px; }
+.script-cn { color: var(--text-light); font-size: 12px; line-height: 1.6; margin-top: 2px; }
+.script-kw { color: var(--primary-dark); border-bottom: 1px dashed var(--primary); cursor: help; }
+.video-vocab { margin-top: 16px; font-size: 13px; }
+.video-vocab > strong { color: var(--text); display: block; margin-bottom: 10px; }
+.vv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.vv-item {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12px;
+}
+.vv-item b { display: block; color: var(--text); font-size: 12.5px; }
+.vv-item span { color: var(--text-light); }
+.video-task {
+  margin-top: 16px; background: var(--success-light);
+  border-radius: var(--radius-sm); padding: 14px 16px; font-size: 13px; line-height: 1.9;
+}
+.video-task > strong { color: var(--text); }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; padding: 20px; }
+  .objective-grid { grid-template-columns: 1fr; }
+  .case-specs { grid-template-columns: 1fr; }
+  .vv-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航栏 -->
+<div class="top-bar">
+  <div class="logo">
+    无人机专业英语 <span>· 数字教材</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="progress-text">学习进度</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0%</div>
+    <div class="badge">样章</div>
+  </div>
+</div>
+
+<!-- 侧边栏导航 -->
+<div class="sidebar">
+  <div class="nav-group">
+    <div class="nav-group-title">学习指引</div>
+    <div class="nav-item active" data-section="intro">
+      <div class="section-num">0</div>
+      <span>章节导览</span>
+    </div>
+    <div class="nav-item" data-section="scenario">
+      <div class="section-num">1</div>
+      <span>场景导入</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">知识准备</div>
+    <div class="nav-item" data-section="reading">
+      <div class="section-num">2</div>
+      <span>课文阅读</span>
+    </div>
+    <div class="nav-item" data-section="video">
+      <div class="section-num">3</div>
+      <span>视听输入</span>
+    </div>
+    <div class="nav-item" data-section="flashcards">
+      <div class="section-num">4</div>
+      <span>术语卡片库</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">技能训练</div>
+    <div class="nav-item" data-section="vocab">
+      <div class="section-num">5</div>
+      <span>词汇练习</span>
+    </div>
+    <div class="nav-item" data-section="comprehension">
+      <div class="section-num">6</div>
+      <span>阅读理解</span>
+    </div>
+    <div class="nav-item" data-section="cloze">
+      <div class="section-num">7</div>
+      <span>听力填空</span>
+    </div>
+    <div class="nav-item" data-section="drills">
+      <div class="section-num">8</div>
+      <span>句型操练</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">综合实训</div>
+    <div class="nav-item" data-section="roleplay">
+      <div class="section-num">9</div>
+      <span>任务模拟与角色扮演</span>
+    </div>
+    <div class="nav-item" data-section="case">
+      <div class="section-num">10</div>
+      <span>案例分析</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">拓展提高</div>
+    <div class="nav-item" data-section="enhancement">
+      <div class="section-num">11</div>
+      <span>能力提升模块</span>
+    </div>
+    <div class="nav-item" data-section="ideology">
+      <div class="section-num">12</div>
+      <span>思政融入</span>
+    </div>
+  </div>
+</div>
+
+<!-- 主内容区 -->
+<div class="main-content">
+
+<!-- ====== 章节导览 ====== -->
+<div class="section active" id="section-intro">
+  <div class="chapter-header">
+    <div class="chapter-label">PROJECT 2 · TASK 1 · PRE-SALES</div>
+    <h1>Technical Presentations</h1>
+    <div class="subtitle">技术方案讲解 — 用英语讲清产品参数与客户价值</div>
+    <div class="meta-tags">
+      <span class="meta-tag">售前阶段</span>
+      <span class="meta-tag">4 课时</span>
+      <span class="meta-tag">样章</span>
+    </div>
+  </div>
+
+
+  <!-- ====== 能力图谱（点击能力点跳转对应章节） ====== -->
+  <div class="capability-map-section" style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 14px;margin-bottom:24px;box-shadow:var(--shadow);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+      <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0;">🗺️</div>
+      <div>
+        <h3 style="margin:0;font-size:18px;color:var(--text);">能力图谱 Capability Map</h3>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-light);">岗位 → 任务 → 环节 → 能力点 → 知识点　·　点击蓝色「能力点」卡片可跳转到对应学习环节</p>
+      </div>
+    </div>
+    <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--bg);">
+      <svg class="capgraph-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 44 1600 856" width="100%" role="img" aria-label="项目二任务一 Technical Presentations 能力图谱">
+<defs>
+<linearGradient id="banner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#16336e" flood-opacity="0.10"/></filter>
+<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8 5 L1.5 8.5" fill="none" stroke="#7f9cd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+<rect x="60" y="56" width="1480" height="78" rx="16" fill="url(#banner)"/>
+<g transform="translate(88,78)">
+<rect x="0" y="24" width="9" height="18" rx="2" fill="#ffffff" opacity="0.9"/>
+<rect x="15" y="16" width="9" height="26" rx="2" fill="#ffffff" opacity="0.9"/>
+<rect x="30" y="6" width="9" height="36" rx="2" fill="#ffffff" opacity="0.9"/>
+<path d="M3 18 L36 3" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M27 0 L38 0 L36 11 Z" fill="#ffffff"/>
+</g>
+<text x="152" y="110" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="2">能力图谱</text>
+<text x="1512" y="94" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="15" font-weight="600" fill="#ffffff" opacity="0.92" letter-spacing="1">PROJECT 2 · TASK 1</text>
+<text x="1512" y="119" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="13" fill="#ffffff" opacity="0.7">售前阶段 · 4 课时</text>
+<rect x="60" y="150" width="150" height="46" rx="12" fill="url(#chip)" stroke="#bfd4f4" stroke-width="1.2"/>
+<text x="135" y="181" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="20" font-weight="700" fill="#1b3b7a">岗位</text>
+<rect x="234" y="150" width="190" height="46" rx="12" fill="url(#chip)" stroke="#bfd4f4" stroke-width="1.2"/>
+<text x="329" y="181" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="20" font-weight="700" fill="#1b3b7a">任务</text>
+<rect x="448" y="150" width="170" height="46" rx="12" fill="url(#chip)" stroke="#bfd4f4" stroke-width="1.2"/>
+<text x="533" y="181" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="20" font-weight="700" fill="#1b3b7a">环节</text>
+<rect x="642" y="150" width="250" height="46" rx="12" fill="url(#chip)" stroke="#bfd4f4" stroke-width="1.2"/>
+<text x="767" y="181" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="20" font-weight="700" fill="#1b3b7a">能力点</text>
+<rect x="916" y="150" width="624" height="46" rx="12" fill="url(#chip)" stroke="#bfd4f4" stroke-width="1.2"/>
+<text x="1228" y="181" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="20" font-weight="700" fill="#1b3b7a">知识点</text>
+<rect x="60" y="204" width="150" height="664" rx="16" fill="#ffffff" fill-opacity="0.82" stroke="#e1ebfa" stroke-width="1.2"/>
+<rect x="234" y="204" width="190" height="664" rx="16" fill="#ffffff" fill-opacity="0.82" stroke="#e1ebfa" stroke-width="1.2"/>
+<rect x="448" y="204" width="170" height="664" rx="16" fill="#ffffff" fill-opacity="0.82" stroke="#e1ebfa" stroke-width="1.2"/>
+<rect x="642" y="204" width="250" height="664" rx="16" fill="#ffffff" fill-opacity="0.82" stroke="#e1ebfa" stroke-width="1.2"/>
+<rect x="916" y="204" width="624" height="664" rx="16" fill="#ffffff" fill-opacity="0.82" stroke="#e1ebfa" stroke-width="1.2"/>
+<rect x="74" y="484" width="122" height="100" rx="14" fill="#d9e7fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="135" y="518" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="19" font-weight="700" fill="#16316b">海外售前</text>
+<text x="135" y="545" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="19" font-weight="700" fill="#16316b">技术工程师</text>
+<text x="135" y="568" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.2" fill="#4b6aa3">Technical Sales Engineer</text>
+<rect x="248" y="472" width="162" height="124" rx="14" fill="#d9e7fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="329" y="513" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="21" font-weight="700" fill="#16316b">技术方案讲解</text>
+<text x="329" y="539" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="11" fill="#3c5d97">Technical Presentations</text>
+<text x="329" y="561" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10.5" fill="#5574aa">EAVISION J150</text>
+<line x1="198" y1="534" x2="243" y2="534" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<line x1="412" y1="534" x2="433" y2="534" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="433" y1="274" x2="433" y2="794" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="433" y1="274" x2="456" y2="274" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="460" y="231" width="146" height="86" rx="13" fill="#dbe8fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="533" y="272" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#16316b"><tspan fill="#6b8cc9" font-size="12">01</tspan> 识读参数</text>
+<text x="533" y="293" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.6" fill="#5574aa">Read the Specs</text>
+<line x1="610" y1="274" x2="650" y2="274" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<g onclick="goToSection('flashcards')" style="cursor:pointer"><title>跳转到：术语卡片库（识读参数）</title><rect x="654" y="231" width="226" height="86" rx="13" fill="url(#cap)" stroke="#2c56b0" stroke-width="1" filter="url(#soft)"></g>
+<text onclick="goToSection('flashcards')" style="cursor:pointer" x="767" y="271" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">读懂英文技术参数表</text>
+<text onclick="goToSection('flashcards')" style="cursor:pointer" x="767" y="293" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10" fill="#ffffff" opacity="0.85">Read the spec sheet</text>
+<line x1="882" y1="274" x2="902" y2="274" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="243" x2="902" y2="305" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="243" x2="924" y2="243" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="216" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="249" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">核心参数术语：</tspan>flight endurance · payload · spray width · droplet size</text>
+<line x1="902" y1="305" x2="924" y2="305" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="278" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="311" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">感知与导航术语：</tspan>obstacle avoidance · terrain following · RTK · transmission range</text>
+<line x1="433" y1="404" x2="456" y2="404" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="460" y="361" width="146" height="86" rx="13" fill="#dbe8fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="533" y="402" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#16316b"><tspan fill="#6b8cc9" font-size="12">02</tspan> 转化价值</text>
+<text x="533" y="423" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.6" fill="#5574aa">Spec → Benefit</text>
+<line x1="610" y1="404" x2="650" y2="404" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<g onclick="goToSection('drills')" style="cursor:pointer"><title>跳转到：句型操练（转化价值）</title><rect x="654" y="361" width="226" height="86" rx="13" fill="url(#cap)" stroke="#2c56b0" stroke-width="1" filter="url(#soft)"></g>
+<text onclick="goToSection('drills')" style="cursor:pointer" x="767" y="401" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="15.6" font-weight="700" fill="#ffffff">将技术参数转化为客户价值</text>
+<text onclick="goToSection('drills')" style="cursor:pointer" x="767" y="423" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10" fill="#ffffff" opacity="0.85">Turn specs into benefits</text>
+<line x1="882" y1="404" x2="902" y2="404" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="373" x2="902" y2="435" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="373" x2="924" y2="373" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="346" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="379" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">转化方法：</tspan>Specification to Benefit：参数 → 作用 → 客户收益</text>
+<line x1="902" y1="435" x2="924" y2="435" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="408" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="441" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">核心句型：</tspan>Based on your scenario, the [spec] means [benefit].</text>
+<line x1="433" y1="534" x2="456" y2="534" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="460" y="491" width="146" height="86" rx="13" fill="#dbe8fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="533" y="532" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#16316b"><tspan fill="#6b8cc9" font-size="12">03</tspan> 演示方案</text>
+<text x="533" y="553" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.6" fill="#5574aa">Present the Solution</text>
+<line x1="610" y1="534" x2="650" y2="534" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<g onclick="goToSection('reading')" style="cursor:pointer"><title>跳转到：课文阅读（演示方案）</title><rect x="654" y="491" width="226" height="86" rx="13" fill="url(#cap)" stroke="#2c56b0" stroke-width="1" filter="url(#soft)"></g>
+<text onclick="goToSection('reading')" style="cursor:pointer" x="767" y="531" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">用英语讲解产品方案</text>
+<text onclick="goToSection('reading')" style="cursor:pointer" x="767" y="553" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10" fill="#ffffff" opacity="0.85">Present the solution in English</text>
+<line x1="882" y1="534" x2="902" y2="534" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="503" x2="902" y2="565" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="503" x2="924" y2="503" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="476" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="509" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">演示流程：</tspan>开场 → 需求确认 → 参数讲解 → 价值转化 → 答疑</text>
+<line x1="902" y1="565" x2="924" y2="565" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="538" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="571" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">句式与语态：</tspan>The drone is equipped with… / Droplet size can be adjusted…</text>
+<line x1="433" y1="664" x2="456" y2="664" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="460" y="621" width="146" height="86" rx="13" fill="#dbe8fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="533" y="662" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#16316b"><tspan fill="#6b8cc9" font-size="12">04</tspan> 应答提问</text>
+<text x="533" y="683" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.6" fill="#5574aa">Handle Q&A</text>
+<line x1="610" y1="664" x2="650" y2="664" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<g onclick="goToSection('roleplay')" style="cursor:pointer"><title>跳转到：任务模拟与角色扮演（应答提问）</title><rect x="654" y="621" width="226" height="86" rx="13" fill="url(#cap)" stroke="#2c56b0" stroke-width="1" filter="url(#soft)"></g>
+<text onclick="goToSection('roleplay')" style="cursor:pointer" x="767" y="661" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">回答客户技术提问</text>
+<text onclick="goToSection('roleplay')" style="cursor:pointer" x="767" y="683" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10" fill="#ffffff" opacity="0.85">Answer technical questions</text>
+<line x1="882" y1="664" x2="902" y2="664" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="633" x2="902" y2="695" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="633" x2="924" y2="633" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="606" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="639" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">高频提问：</tspan>hilly terrain? · power lines? · efficiency? · pesticides?</text>
+<line x1="902" y1="695" x2="924" y2="695" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="668" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="701" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="13.2" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">承诺边界：</tspan>That is beyond the current capability, but here is what we can offer instead.</text>
+<line x1="433" y1="794" x2="456" y2="794" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="460" y="751" width="146" height="86" rx="13" fill="#dbe8fd" stroke="#b3cdf3" stroke-width="1.4" filter="url(#soft)"/>
+<text x="533" y="792" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="18" font-weight="700" fill="#16316b"><tspan fill="#6b8cc9" font-size="12">05</tspan> 邮件跟进</text>
+<text x="533" y="813" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="9.6" fill="#5574aa">Follow-up Email</text>
+<line x1="610" y1="794" x2="650" y2="794" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<g onclick="goToSection('enhancement')" style="cursor:pointer"><title>跳转到：能力提升模块（邮件跟进）</title><rect x="654" y="751" width="226" height="86" rx="13" fill="url(#cap)" stroke="#2c56b0" stroke-width="1" filter="url(#soft)"></g>
+<text onclick="goToSection('enhancement')" style="cursor:pointer" x="767" y="791" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">撰写技术方案总结邮件</text>
+<text onclick="goToSection('enhancement')" style="cursor:pointer" x="767" y="813" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="10" fill="#ffffff" opacity="0.85">Write a summary email</text>
+<line x1="882" y1="794" x2="902" y2="794" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="763" x2="902" y2="825" stroke="#7f9cd6" stroke-width="1.8"/>
+<line x1="902" y1="763" x2="924" y2="763" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="736" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="769" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">总结邮件：</tspan>感谢 → 4 组 Spec→Benefit → 报价附件 → 确认日期</text>
+<line x1="902" y1="825" x2="924" y2="825" stroke="#7f9cd6" stroke-width="1.8" marker-end="url(#arw)"/>
+<rect x="928" y="798" width="600" height="54" rx="10" fill="#e9f2ff" stroke="#c5d8f5" stroke-width="1.2" filter="url(#soft)"/>
+<text x="944" y="831" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="14" fill="#3d5c96"><tspan font-weight="700" fill="#18356f">主题与收尾：</tspan>Subject · Best regards · Could you confirm by [date]?</text>
+<text x="60" y="889" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#94a3b8">依据《无人机专业英语》项目二任务一　学习目标 · 核心英语任务 · 能力提升模块 绘制</text>
+<text x="1540" y="889" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#94a3b8">岗位 → 任务 → 环节 → 能力点 → 知识点</text>
+</svg>
+    </div>
+    <style>
+      .capgraph-svg{display:block;width:100%;height:auto;}
+      .capgraph-svg g[onclick]:hover rect{filter:brightness(1.12);}
+    </style>
+  </div>
+
+  <div class="objective-card">
+    <h3>学习目标 Learning Objectives</h3>
+    <div class="objective-grid">
+      <div class="objective-item">
+        <div class="obj-icon">📚</div>
+        <div class="obj-title">知识目标</div>
+        <div class="obj-text">掌握无人机核心参数英语表达（flight endurance, payload, accuracy, RTK, transmission range等）；理解"参数→价值"转化逻辑</div>
+      </div>
+      <div class="objective-item" style="border-left-color: var(--accent);">
+        <div class="obj-icon">💪</div>
+        <div class="obj-title">能力目标</div>
+        <div class="obj-text">能读懂英文技术参数表；能用英语向客户讲解产品方案；能将技术参数转化为客户价值</div>
+      </div>
+      <div class="objective-item" style="border-left-color: var(--success);">
+        <div class="obj-icon">🌟</div>
+        <div class="obj-title">素养目标</div>
+        <div class="obj-text">建立职业自信与客户意识；不过度承诺；感受中国无人机企业的技术实力与国际影响力</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objective-card">
+    <h3>核心英语任务 Core English Tasks</h3>
+    <p style="font-size:14px;color:var(--text-light);line-height:1.9;">
+      本单元围绕<strong>售前技术方案讲解</strong>场景，训练学生在国际无人机展会、线上技术会议、客户演示等场合中，用英语完成以下任务：
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+      <span style="background:var(--primary-light);color:var(--primary);padding:6px 16px;border-radius:20px;font-size:13px;">读懂产品参数表</span>
+      <span style="background:var(--primary-light);color:var(--primary);padding:6px 16px;border-radius:20px;font-size:13px;">技术参数→客户价值转化</span>
+      <span style="background:var(--primary-light);color:var(--primary);padding:6px 16px;border-radius:20px;font-size:13px;">产品演示流程英语</span>
+      <span style="background:var(--primary-light);color:var(--primary);padding:6px 16px;border-radius:20px;font-size:13px;">回答客户技术提问</span>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" disabled>← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('scenario')">进入学习 →</button>
+  </div>
+</div>
+
+<!-- ====== 1. 场景导入 ====== -->
+<div class="section" id="section-scenario">
+  <div class="block-title">
+    <div class="block-num">1</div>
+    <div>
+      <h2>场景导入 Scenario Lead-in</h2>
+      <div class="block-sub">建立情境认知 · 对应能力：行业视野、职业英语意识</div>
+    </div>
+  </div>
+
+  <div class="scenario-card">
+    <span class="scenario-badge">真实工作场景</span>
+    <h4>场景描述：国际农业展上的技术讲解</h4>
+    <p>
+      You are a <strong>technical sales engineer</strong> at EAVISION (极目), a leading Chinese agricultural drone manufacturer. At an international agricultural expo in Southeast Asia, a potential customer from a large palm oil plantation approaches your booth. They need a drone solution for <strong>pesticide spraying</strong> over their 500-hectare plantation.
+    </p>
+    <p>
+      The customer asks: <em>"Can your drone handle hilly terrain and tall palm trees? What's the spraying efficiency compared to manual spraying?"</em>
+    </p>
+    <p>
+      You need to present the <strong>EAVISION J150</strong> drone's technical specifications in clear English, and explain how these specifications translate into <strong>real benefits</strong> for the customer's specific scenario.
+    </p>
+
+    <div class="discussion-box">
+      <div class="q-label">💬 讨论思考 Discussion</div>
+      <p style="font-size:13px;margin-bottom:10px;">If you were in this situation, what key specifications would you highlight? How would you explain technical parameters in a way the customer can understand?</p>
+      <textarea class="discussion-input" placeholder="Type your thoughts here...（用中文或英文写下你的想法）" oninput="checkDiscussion(this)"></textarea>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('intro')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('reading')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 2. 课文阅读 ====== -->
+<div class="section" id="section-reading">
+  <div class="block-title">
+    <div class="block-num">2</div>
+    <div>
+      <h2>课文阅读 Text Reading</h2>
+      <div class="block-sub">技术文献阅读 · 约260词 · 难度：基础</div>
+    </div>
+  </div>
+
+  <div class="reading-card">
+    <div class="reading-toolbar">
+      <div class="toolbar-left">
+        <button class="audio-btn" id="readAudioBtn" onclick="playReadingAudio()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="readAudioLabel">播放朗读</span>
+        </button>
+        <span class="word-count">约 260 词 · 预计阅读 3 分钟</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-light);">💡 点击高亮词汇查看释义</div>
+    </div>
+
+    <div class="reading-text" id="readingText">
+      <p>
+        <strong>Presenting Drone Technical Specifications to Overseas Customers</strong>
+      </p>
+      <p>
+        When you present an agricultural drone to overseas customers, do not just read the specification sheet. The key skill is to turn technical parameters into <span class="vocab-highlight" onclick="showVocabTip(event,'customer benefit','客户价值 / 客户利益')">customer benefits</span> — tell the customer what each number means for their daily work.
+      </p>
+      <p>
+        Take the EAVISION J150 as an example. Its <span class="keyword" onclick="showKeywordTip(event,'Flight Endurance','续航时间','The J150 can fly up to 12 minutes per battery charge.')">flight endurance</span> is 12 minutes per battery, and the charging time is only 9 minutes. So with two batteries, the drone can work almost all day without long stops. Its <span class="keyword" onclick="showKeywordTip(event,'Payload','载荷','The J150 can carry up to 70 liters of spraying liquid.')">payload</span> is 70 liters, so one flight can spray a large area with fewer refill stops.
+      </p>
+      <p>
+        In <span class="keyword" onclick="showKeywordTip(event,'Hilly Terrain','丘陵地形','The J150 can follow terrain with 1.5m ultra-low altitude.')">hilly terrain</span> with tall trees, the <span class="keyword" onclick="showKeywordTip(event,'Obstacle Avoidance','避障','360° horizontal + 180° vertical detection range up to 150m.')">obstacle avoidance</span> system is a critical selling point. It finds obstacles in 360° horizontal and 180° vertical directions, up to 150 meters away, so the drone can fly safely around trees and power lines. The <span class="keyword" onclick="showKeywordTip(event,'Terrain Following','仿地/地形跟随','The drone automatically adjusts altitude to follow the ground surface.')">terrain following</span> feature keeps the drone at a steady height, about 1.5 meters above the crops.
+      </p>
+      <p>
+        The <span class="keyword" onclick="showKeywordTip(event,'Spray Width','喷幅','The J150 has a spray width of 15 meters.')">spray width</span> is 15 meters, and the <span class="keyword" onclick="showKeywordTip(event,'Droplet Size','雾滴粒径','The J150 supports droplet sizes from 10 to 300 micrometers.')">droplet size</span> is adjustable from 10 to 300 micrometers. This helps operators adapt to different crops and weather conditions. The <span class="keyword" onclick="showKeywordTip(event,'Centrifugal Atomizing Nozzle','离心雾化喷头','The CCMS nozzle uses centrifugal force to create fine droplets.')">centrifugal atomizing nozzles</span> make fine, even droplets that can reach the undersides of leaves.
+      </p>
+      <p>
+        A useful method is the <strong>"Specification to Benefit"</strong> approach. Do not just say "the battery is 45Ah." Say: "One charge can cover 70 <span class="vocab-highlight" onclick="showVocabTip(event,'mu','亩 — 中国传统土地面积单位，约666.7平方米')">mu</span>, so you change batteries less and finish more work each day."
+      </p>
+      <p>
+        Remember: customers do not buy specifications — they buy <span class="keyword" onclick="showKeywordTip(event,'Solutions','解决方案','A complete answer to the customer problem.')">solutions</span>. Be honest about what the drone cannot do, and never overpromise. If the drone cannot do something, say: "That is beyond the current capability, but here is what we can offer instead."
+      </p>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('scenario')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('video')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 3. 视听输入 ====== -->
+<div class="section" id="section-video">
+  <div class="block-title">
+    <div class="block-num">3</div>
+    <div>
+      <h2>视听输入 Video Input</h2>
+      <div class="block-sub">企业真实视频 · EAVISION J150 感知与避障系统 · 约 1 分 22 秒</div>
+    </div>
+  </div>
+
+  <div class="reading-card">
+    <div class="reading-toolbar">
+      <div class="toolbar-left">
+        <button class="audio-btn" id="videoAudioBtn" onclick="playVideoAudio()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="videoAudioLabel">播放脚本朗读</span>
+        </button>
+        <span class="word-count">极目官方产品视频 · 01:22 · 英文字幕</span>
+      </div>
+    </div>
+
+    <div class="video-frame">
+      <video id="lessonVideo" controls preload="metadata" playsinline poster="video_poster.jpg" src="2-1-video.mp4">
+        您的浏览器不支持 HTML5 视频播放，请直接打开同目录下的 2-1-video.mp4 文件。
+      </video>
+      <div class="video-hint">
+        ▶ 视频源文件：<b>2-1-video.mp4</b>（与本网页放在同一文件夹即可播放；若内置预览面板无法加载视频，请用浏览器直接打开本 HTML 文件）。第一遍看画面与英文字幕，第二遍对照下方脚本跟读；点击脚本时间码可跳转到对应画面。
+      </div>
+      <div id="videoSubtitle"></div>
+    </div>
+
+    <div class="script-box">
+      <strong>📖 Video Script · 视频英语脚本（依据视频字幕整理，与画面同步）</strong>
+      <div class="script-note">说明：视频为极目 J150 感知与避障系统官方介绍片段，下方脚本按画面字幕逐句整理，个别语序按英语表达习惯作了规范化，技术参数与数字均与原片一致。点击任一行可跳转播放。</div>
+
+      <div id="scriptLines">
+        <div class="script-line" data-start="0" data-end="5" onclick="seekVideo(0)">
+          <span class="script-time">00:00</span>
+          <div>
+            <p class="script-en">The EAVISION J150 can reach a <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'maximum speed','最大速度：无人机作业时允许的最高飞行速度')">maximum speed</span> of 7 metres per second.</p>
+            <p class="script-cn">极目 J150 的最大作业速度可达每秒 7 米。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="5" data-end="9" onclick="seekVideo(5)">
+          <span class="script-time">00:05</span>
+          <div>
+            <p class="script-en">This realizes thorough coverage of the upper and middle <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'canopy','冠层：果树树冠形成的枝叶层，分上、中、下三层')">canopy</span>,</p>
+            <p class="script-cn">从而实现对果树冠层上部与中部的全面覆盖，</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="9" data-end="13" onclick="seekVideo(9)">
+          <span class="script-time">00:09</span>
+          <div>
+            <p class="script-en">and the lower layers of trees with a large crown width of 4 to 10 metres, bringing better efficiency and efficacy.</p>
+            <p class="script-cn">以及冠幅 4 至 10 米的大型果树下层，带来更高的作业效率与防治效果。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="13" data-end="18" onclick="seekVideo(13)">
+          <span class="script-time">00:13</span>
+          <div>
+            <p class="script-en">EAVISION 360-degree 6-view fusion <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'perception system','感知系统：由双相控阵雷达、双层复眼与 FPV 视觉融合而成的环境感知系统')">perception system</span>.</p>
+            <p class="script-cn">极目 360° 六向融合感知系统（双相控阵雷达 + 双层复眼 + FPV 视觉）。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="18" data-end="25" onclick="seekVideo(18)">
+          <span class="script-time">00:18</span>
+          <div>
+            <p class="script-en">It completely solves the mist and dust <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'interference','干扰：雾气、粉尘对传感器造成的影响')">interference</span> issue and ensures stable operation even in challenging conditions.</p>
+            <p class="script-cn">彻底解决雾气与粉尘干扰问题，即使在复杂条件下也能稳定作业。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="25" data-end="30" onclick="seekVideo(25)">
+          <span class="script-time">00:25</span>
+          <div>
+            <p class="script-en"><span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'One-click takeoff','一键起飞：无需人工标定，按下按键即可自动起飞作业')">One-click takeoff</span> allows operation in heavy fog or dusty conditions.</p>
+            <p class="script-cn">一键起飞功能使无人机可在浓雾或扬尘环境下作业。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="30" data-end="33" onclick="seekVideo(30)">
+          <span class="script-time">00:30</span>
+          <div>
+            <p class="script-en">With groundbreaking 180-degree extreme escape technology,</p>
+            <p class="script-cn">凭借开创性的 180° 极限脱困技术，</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="33" data-end="40" onclick="seekVideo(33)">
+          <span class="script-time">00:33</span>
+          <div>
+            <p class="script-en">the drone can work under large tree canopy layers, with smoother <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'terrain following','地形跟随：随地面起伏自动调节飞行高度，保持喷洒距离一致')">terrain following</span> performance.</p>
+            <p class="script-cn">无人机可在高大树冠层下作业，地形跟随表现也更平顺。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="40" data-end="46" onclick="seekVideo(40)">
+          <span class="script-time">00:40</span>
+          <div>
+            <p class="script-en">High-speed <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'obstacle avoidance','避障：自动探测并绕开树木、电线等障碍物')">obstacle avoidance</span> works at 13.8 metres per second.</p>
+            <p class="script-cn">高速避障在每秒 13.8 米的飞行速度下依然有效。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="46" data-end="52" onclick="seekVideo(46)">
+          <span class="script-time">00:46</span>
+          <div>
+            <p class="script-en">The obstacle avoidance system can detect <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'powerlines','电线／电力线：农田作业中最难识别的细长障碍物之一')">powerlines</span>, even at 7 metres per second.</p>
+            <p class="script-cn">即使在每秒 7 米的速度下，避障系统也能识别电线。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="52" data-end="58" onclick="seekVideo(52)">
+          <span class="script-time">00:52</span>
+          <div>
+            <p class="script-en">It keeps the same excellent obstacle avoidance performance at night, in night flight mode.</p>
+            <p class="script-cn">在夜间飞行模式下，依然保持同样出色的避障性能。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="58" data-end="65" onclick="seekVideo(58)">
+          <span class="script-time">00:58</span>
+          <div>
+            <p class="script-en">There is no need to mark obstacles; night flight fully synchronizes daytime operational functions and requirements.</p>
+            <p class="script-cn">无需提前标记障碍物，夜间作业与日间作业的功能和要求完全同步。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="65" data-end="70" onclick="seekVideo(65)">
+          <span class="script-time">01:05</span>
+          <div>
+            <p class="script-en">A newly upgraded 2K fisheye FPV and virtual gimbal technology</p>
+            <p class="script-cn">全新升级的 2K 鱼眼 FPV 与虚拟云台技术，</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="70" data-end="74" onclick="seekVideo(70)">
+          <span class="script-time">01:10</span>
+          <div>
+            <p class="script-en">provides a 160-degree ultra-wide <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'field of view (FOV)','视场角：摄像头一次能够看到的画面范围')">field of view</span>.</p>
+            <p class="script-cn">可提供 160° 超广视场角。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="74" data-end="78" onclick="seekVideo(74)">
+          <span class="script-time">01:14</span>
+          <div>
+            <p class="script-en">Low <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'latency','延迟：画面从采集到显示之间的时间差，越低越流畅')">latency</span> and smooth imaging, with flight details visible at a glance.</p>
+            <p class="script-cn">低延迟、画面流畅，飞行细节一目了然。</p>
+          </div>
+        </div>
+        <div class="script-line" data-start="78" data-end="83" onclick="seekVideo(78)">
+          <span class="script-time">01:18</span>
+          <div>
+            <p class="script-en">It is easily switched to <span class="script-kw" onclick="event.stopPropagation();showVocabTip(event,'night mode','夜间模式：增强暗光环境下的画面亮度与清晰度')">night mode</span>, so night-time operations are even clearer.</p>
+            <p class="script-cn">并可轻松切换至夜间模式，让夜间作业画面更清晰。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-vocab">
+      <strong>🔑 视频重点表达 Key Expressions</strong>
+      <div class="vv-grid">
+        <div class="vv-item"><b>maximum speed</b><span>最大速度</span></div>
+        <div class="vv-item"><b>canopy coverage</b><span>冠层覆盖</span></div>
+        <div class="vv-item"><b>fusion perception system</b><span>融合感知系统</span></div>
+        <div class="vv-item"><b>mist and dust interference</b><span>雾尘干扰</span></div>
+        <div class="vv-item"><b>one-click takeoff</b><span>一键起飞</span></div>
+        <div class="vv-item"><b>terrain following</b><span>地形跟随</span></div>
+        <div class="vv-item"><b>obstacle avoidance</b><span>避障</span></div>
+        <div class="vv-item"><b>powerline detection</b><span>电线识别</span></div>
+        <div class="vv-item"><b>field of view (FOV)</b><span>视场角</span></div>
+        <div class="vv-item"><b>low latency / night mode</b><span>低延迟／夜间模式</span></div>
+      </div>
+    </div>
+
+    <div class="video-task">
+      <strong>✅ 视听任务 Listening & Viewing Tasks</strong><br>
+      ① 第一遍：不看脚本，记录你听到或看到的 5 个关键技术与数字（如 7 m/s、13.8 m/s、160°）。<br>
+      ② 第二遍：对照脚本跟读，特别注意数字、单位与连读，点击"播放脚本朗读"可整段收听。<br>
+      ③ 思考：如果客户是丘陵果园种植户，视频中的哪两项功能最值得用"参数 → 客户价值"的方式重点介绍？用 2–3 句英文说明。
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('reading')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('flashcards')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 4. 术语卡片库 ====== -->
+<div class="section" id="section-flashcards">
+  <div class="block-title">
+    <div class="block-num">4</div>
+    <div>
+      <h2>术语卡片库 Terminology Flashcards</h2>
+      <div class="block-sub">专业词汇积累 · 点击卡片翻转查看释义 · 来源：极目无人机术语表</div>
+    </div>
+  </div>
+
+  <div style="font-size:13px;color:var(--text-light);margin-bottom:16px;padding:12px 16px;background:var(--bg);border-radius:var(--radius-sm);">
+    💡 <strong>使用方法：</strong>点击卡片翻转查看中文释义和例句；点击 🔊 按钮听发音。掌握全部术语后可解锁下一环节。
+  </div>
+
+  <div class="flashcard-container" id="flashcardContainer">
+    <!-- Flashcards will be generated by JS -->
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('video')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('vocab')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 5. 词汇练习 ====== -->
+<div class="section" id="section-vocab">
+  <div class="block-title">
+    <div class="block-num">5</div>
+    <div>
+      <h2>词汇练习 Vocabulary Practice</h2>
+      <div class="block-sub">术语巩固 · 英汉匹配 + 选词填空</div>
+    </div>
+  </div>
+
+  <!-- 练习1: 英汉匹配 -->
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">练习 1：English-Chinese Matching（英汉匹配）</div>
+      <div class="ex-type">匹配题</div>
+    </div>
+    <div class="ex-instruction">
+      点击左侧英文术语，再点击右侧对应的中文释义进行匹配。全对可得 10 积分。
+    </div>
+
+    <div class="matching-exercise">
+      <div class="matching-column">
+        <h5>English Terms</h5>
+        <div id="matchLeft">
+          <div class="match-item" data-match="a" data-correct="3"><span>Flight endurance</span><div class="match-letter">1</div></div>
+          <div class="match-item" data-match="b" data-correct="5"><span>Payload</span><div class="match-letter">2</div></div>
+          <div class="match-item" data-match="c" data-correct="2"><span>Obstacle avoidance</span><div class="match-letter">3</div></div>
+          <div class="match-item" data-match="d" data-correct="1"><span>Spray width</span><div class="match-letter">4</div></div>
+          <div class="match-item" data-match="e" data-correct="4"><span>Droplet size</span><div class="match-letter">5</div></div>
+        </div>
+      </div>
+      <div class="matching-column">
+        <h5>Chinese Meanings</h5>
+        <div id="matchRight">
+          <div class="match-item" data-match="1"><span>喷幅</span><div class="match-letter">A</div></div>
+          <div class="match-item" data-match="2"><span>避障</span><div class="match-letter">B</div></div>
+          <div class="match-item" data-match="3"><span>续航时间</span><div class="match-letter">C</div></div>
+          <div class="match-item" data-match="4"><span>雾滴粒径</span><div class="match-letter">D</div></div>
+          <div class="match-item" data-match="5"><span>载荷</span><div class="match-letter">E</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 练习2: 选词填空 -->
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">练习 2：Word Selection Fill-in（选词填空）</div>
+      <div class="ex-type">填空题</div>
+    </div>
+    <div class="ex-instruction">
+      从下方词库中选择合适的词填入空格中。每个词只能使用一次。
+    </div>
+
+    <div class="cloze-text" id="vocabCloze">
+      1. The J150's <span class="cloze-blank" data-answer="payload" onclick="selectClozeBlank(this)"></span> capacity of 70 liters allows it to cover a large area per flight.<br><br>
+      2. With 360-degree <span class="cloze-blank" data-answer="obstacle avoidance" onclick="selectClozeBlank(this)"></span>, the drone can safely fly around trees and power lines.<br><br>
+      3. The <span class="cloze-blank" data-answer="centrifugal atomizing nozzles" onclick="selectClozeBlank(this)"></span> ensure even coverage and good penetration through dense canopies.<br><br>
+      4. The terrain following feature maintains a consistent <span class="cloze-blank" data-answer="spraying height" onclick="selectClozeBlank(this)"></span> above the crop canopy.<br><br>
+      5. A useful technique is the "Specification to <span class="cloze-blank" data-answer="Benefit" onclick="selectClozeBlank(this)"></span>" approach to explain technical parameters.
+    </div>
+
+    <div class="cloze-word-bank" id="vocabWordBank">
+      <div class="cloze-word" onclick="useClozeWord(this)">payload</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">obstacle avoidance</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">centrifugal atomizing nozzles</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">spraying height</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">Benefit</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">propulsion system</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">transmission range</div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;">
+      <button class="audio-btn" style="background:var(--success);" onclick="checkVocabCloze()">提交答案</button>
+      <button class="cloze-hint-btn" onclick="useHint()">💡 提示 (-3积分)</button>
+      <button class="cloze-hint-btn" style="border-color:var(--text-light);color:var(--text-light);" onclick="resetVocabCloze()">重置</button>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('flashcards')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('comprehension')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 6. 阅读理解 ====== -->
+<div class="section" id="section-comprehension">
+  <div class="block-title">
+    <div class="block-num">6</div>
+    <div>
+      <h2>阅读理解 Reading Comprehension</h2>
+      <div class="block-sub">内容理解检验 · 选择题 + 判断题</div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">Part A：Multiple Choice（选择题）</div>
+      <div class="ex-type">选择题</div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q1" data-answer="b">
+      <div class="q-text"><span class="q-num">1</span>According to the text, what is the key skill when presenting drone specifications to customers?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q1')"><div class="option-letter">A</div> Reading the specification sheet accurately</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q1')"><div class="option-letter">B</div> Translating technical parameters into customer benefits</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q1')"><div class="option-letter">C</div> Memorizing all technical parameters</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q1')"><div class="option-letter">D</div> Speaking English fluently without preparation</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q2" data-answer="c">
+      <div class="q-text"><span class="q-num">2</span>Why is the J150's obstacle avoidance system described as "a critical selling point" for hilly terrain?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q2')"><div class="option-letter">A</div> It makes the drone fly faster than other drones</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q2')"><div class="option-letter">B</div> It allows the drone to carry more payload</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q2')"><div class="option-letter">C</div> It detects obstacles in 360° and navigates safely around trees and power lines</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q2')"><div class="option-letter">D</div> It reduces the battery charging time</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q3" data-answer="d">
+      <div class="q-text"><span class="q-num">3</span>What does the "Specification to Benefit" approach mean?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q3')"><div class="option-letter">A</div> Adding more specifications to the product brochure</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q3')"><div class="option-letter">B</div> Reducing specifications to make benefits clearer</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q3')"><div class="option-letter">C</div> Comparing specifications with competitor products</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q3')"><div class="option-letter">D</div> Explaining how a technical parameter helps the customer in real operations</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">Part B：True or False（判断题）</div>
+      <div class="ex-type">判断题</div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q4" data-answer="true">
+      <div class="q-text"><span class="q-num">4</span>The J150 can operate almost continuously with two batteries because of its 9-minute charging time.</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q4')"><div class="option-letter">T</div> True</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q4')"><div class="option-letter">F</div> False</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q5" data-answer="false">
+      <div class="q-text"><span class="q-num">5</span>According to the text, if a customer asks about a feature the drone cannot do, you should promise to develop it soon.</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q5')"><div class="option-letter">T</div> True</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q5')"><div class="option-letter">F</div> False</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-quiz="q6" data-answer="true">
+      <div class="q-text"><span class="q-num">6</span>The centrifugal atomizing nozzles allow operators to adjust droplet size for different crops and weather conditions.</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectQuizOption(this,'q6')"><div class="option-letter">T</div> True</div>
+        <div class="quiz-option" onclick="selectQuizOption(this,'q6')"><div class="option-letter">F</div> False</div>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('vocab')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('cloze')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 7. 听力填空 ====== -->
+<div class="section" id="section-cloze">
+  <div class="block-title">
+    <div class="block-num">7</div>
+    <div>
+      <h2>听力填空 Listening Cloze</h2>
+      <div class="block-sub">听力细节捕捉 · 基于产品介绍音频</div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">Listening Fill-in-the-Blanks</div>
+      <div class="ex-type">听力填空</div>
+    </div>
+    <div class="ex-instruction">
+      点击"播放音频"听产品介绍，然后从词库中选择正确的词填入空格中。可反复收听。
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <button class="audio-btn" id="clozeAudioBtn" onclick="playClozeAudio()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span id="clozeAudioLabel">播放音频</span>
+      </button>
+      <span style="font-size:12px;color:var(--text-light);margin-left:12px;">⏱️ 可反复播放</span>
+    </div>
+
+    <div class="cloze-text">
+      "The J150 is an all-scenario agricultural drone designed for <span class="cloze-blank" data-answer="spraying" onclick="selectClozeBlank(this)"></span>, spreading, and lifting operations. It features a <span class="cloze-blank" data-answer="70-liter" onclick="selectClozeBlank(this)"></span> spray tank. The 360-degree obstacle avoidance system has a detection range of <span class="cloze-blank" data-answer="150" onclick="selectClozeBlank(this)"></span> meters. The fourth-generation <span class="cloze-blank" data-answer="CCMS" onclick="selectClozeBlank(this)"></span> nozzles deliver droplet sizes from 10 to 300 micrometers. With a 9-minute charging time, the J150 can cover up to <span class="cloze-blank" data-answer="70" onclick="selectClozeBlank(this)"></span> mu per charge."
+    </div>
+
+    <div class="cloze-word-bank" id="listeningWordBank">
+      <div class="cloze-word" onclick="useClozeWord(this)">spraying</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">70-liter</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">150</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">CCMS</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">70</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">propulsion</div>
+      <div class="cloze-word" onclick="useClozeWord(this)">endurance</div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;">
+      <button class="audio-btn" style="background:var(--success);" onclick="checkListeningCloze()">提交答案</button>
+      <button class="cloze-hint-btn" onclick="useHint()">💡 提示 (-3积分)</button>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('comprehension')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('drills')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 8. 句型操练 ====== -->
+<div class="section" id="section-drills">
+  <div class="block-title">
+    <div class="block-num">8</div>
+    <div>
+      <h2>句型操练 Sentence Drills</h2>
+      <div class="block-sub">句型应用 · Specification to Benefit 转换练习</div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="ex-header">
+      <div class="ex-title">Pattern Practice：Specification to Benefit</div>
+      <div class="ex-type">句型操练</div>
+    </div>
+    <div class="ex-instruction">
+      核心句型：<strong>"Based on your scenario, the [specification] means [customer benefit]."</strong><br>
+      从下拉菜单中选择合适的选项，完成"参数→价值"转化句子。
+    </div>
+
+    <div class="drill-card">
+      <div class="drill-pattern">
+        <div class="pattern-label">句型模板 Pattern:</div>
+        <div class="pattern-text">"Based on your scenario, the <span class="slot">[parameter]</span> means <span class="slot">[benefit]</span>."</div>
+      </div>
+    </div>
+
+    <div class="drill-card">
+      <div style="font-size:14px;margin-bottom:12px;">
+        <strong>练习 1：</strong>Flight endurance: 12 minutes + 9-min charge
+      </div>
+      <select class="drill-select" onchange="checkDrill(this,'d1')">
+        <option value="">— 选择客户价值 —</option>
+        <option value="correct">the drone can operate almost continuously with two batteries</option>
+        <option value="wrong1">the drone can fly faster than competitors</option>
+        <option value="wrong2">the drone is cheaper than manual spraying</option>
+      </select>
+      <div class="drill-result" id="d1"></div>
+    </div>
+
+    <div class="drill-card">
+      <div style="font-size:14px;margin-bottom:12px;">
+        <strong>练习 2：</strong>Obstacle avoidance: 360° detection, 150m range
+      </div>
+      <select class="drill-select" onchange="checkDrill(this,'d2')">
+        <option value="">— 选择客户价值 —</option>
+        <option value="wrong1">the drone looks more advanced than other brands</option>
+        <option value="correct">the drone can safely navigate around trees and power lines in your plantation</option>
+        <option value="wrong2">the drone can carry more pesticide per flight</option>
+      </select>
+      <div class="drill-result" id="d2"></div>
+    </div>
+
+    <div class="drill-card">
+      <div style="font-size:14px;margin-bottom:12px;">
+        <strong>练习 3：</strong>Adjustable droplet size: 10–300 μm
+      </div>
+      <select class="drill-select" onchange="checkDrill(this,'d3')">
+        <option value="">— 选择客户价值 —</option>
+        <option value="wrong1">the drone can spray more area per minute</option>
+        <option value="correct">you can adjust the spray for different crops and weather conditions</option>
+        <option value="wrong2">the drone battery lasts longer</option>
+      </select>
+      <div class="drill-result" id="d3"></div>
+    </div>
+
+    <div class="drill-card">
+      <div style="font-size:14px;margin-bottom:12px;">
+        <strong>练习 4：</strong>Payload: 70 liters
+      </div>
+      <select class="drill-select" onchange="checkDrill(this,'d4')">
+        <option value="">— 选择客户价值 —</option>
+        <option value="wrong1">the drone is heavier and more stable in wind</option>
+        <option value="wrong2">the drone costs less to maintain</option>
+        <option value="correct">a single flight can cover a larger area, reducing refill stops and saving time</option>
+      </select>
+      <div class="drill-result" id="d4"></div>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('cloze')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('roleplay')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 9. 任务模拟与角色扮演 ====== -->
+<div class="section" id="section-roleplay">
+  <div class="block-title">
+    <div class="block-num">9</div>
+    <div>
+      <h2>任务模拟与角色扮演 Task Simulation & Role-play</h2>
+      <div class="block-sub">语言应用与迁移 · 真实场景对话构建</div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="ex-header">
+      <div class="ex-title">Role-play: Product Presentation at an Expo</div>
+      <div class="ex-type">角色扮演</div>
+    </div>
+
+    <div class="roleplay-scenario">
+      <h5>🎯 场景背景</h5>
+      <p>
+        <strong>角色分配：</strong>You = Technical Sales Engineer (EAVISION) / Customer = Palm oil plantation manager from Malaysia<br>
+        <strong>场景：</strong>At an international agricultural expo, the customer is interested in the J150 for spraying over 500 hectares of palm trees in hilly terrain.<br>
+        <strong>任务：</strong>Complete the dialogue by selecting the best response for each blank.
+      </p>
+    </div>
+
+    <div class="dialogue-builder">
+      <div class="dialogue-line">
+        <div class="dialogue-avatar customer">🧑</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">Customer</div>
+          <div class="dialogue-bubble">
+            "Hi, I manage a 500-hectare palm oil plantation in Malaysia. The terrain is quite hilly. Can your drone handle that?"
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar sales">💼</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">You (Sales Engineer)</div>
+          <div class="dialogue-bubble">
+            "Yes, absolutely! <span class="blank-slot" data-answer="terrain following" onclick="selectDialogueBlank(this)"></span> feature allows the drone to maintain a consistent spraying height as low as 1.5 meters above the canopy, even on hilly terrain."
+          </div>
+          <div class="dialogue-options">
+            <div class="dialogue-option" onclick="useDialogueWord(this,'terrain following')">terrain following</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'flight endurance')">flight endurance</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'droplet size')">droplet size</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar customer">🧑</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">Customer</div>
+          <div class="dialogue-bubble">
+            "That sounds good. But we have a lot of tall trees and power lines. What about safety?"
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar sales">💼</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">You (Sales Engineer)</div>
+          <div class="dialogue-bubble">
+            "Great question. The J150 has a <span class="blank-slot" data-answer="360-degree obstacle avoidance" onclick="selectDialogueBlank(this)"></span> system with 150-meter detection range. It can safely navigate around obstacles at speeds up to 13.8 m/s."
+          </div>
+          <div class="dialogue-options">
+            <div class="dialogue-option" onclick="useDialogueWord(this,'360-degree obstacle avoidance')">360-degree obstacle avoidance</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'high-speed motor')">high-speed motor</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'GPS tracking')">GPS tracking</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar customer">🧑</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">Customer</div>
+          <div class="dialogue-bubble">
+            "Impressive. How does the efficiency compare to manual spraying?"
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar sales">💼</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">You (Sales Engineer)</div>
+          <div class="dialogue-bubble">
+            "Based on your scenario, the 70-liter <span class="blank-slot" data-answer="payload" onclick="selectDialogueBlank(this)"></span> and 15-meter spray width mean the drone is about 15 times faster than manual spraying, while using 97% less water."
+          </div>
+          <div class="dialogue-options">
+            <div class="dialogue-option" onclick="useDialogueWord(this,'payload')">payload</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'battery')">battery</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'motor')">motor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar customer">🧑</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">Customer</div>
+          <div class="dialogue-bubble">
+            "That's a significant improvement! Can the drone handle different pesticide types?"
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-avatar sales">💼</div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">You (Sales Engineer)</div>
+          <div class="dialogue-bubble">
+            "Yes. The <span class="blank-slot" data-answer="centrifugal atomizing nozzles" onclick="selectDialogueBlank(this)"></span> support adjustable droplet sizes from 10 to 300 micrometers, so you can customize the spray for different chemicals and conditions."
+          </div>
+          <div class="dialogue-options">
+            <div class="dialogue-option" onclick="useDialogueWord(this,'centrifugal atomizing nozzles')">centrifugal atomizing nozzles</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'propeller blades')">propeller blades</div>
+            <div class="dialogue-option" onclick="useDialogueWord(this,'landing gear')">landing gear</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:16px;background:var(--bg);border-radius:var(--radius-sm);">
+        <button class="audio-btn" style="background:var(--success);" onclick="checkRoleplay()">提交对话</button>
+        <span style="font-size:13px;color:var(--text-light);margin-left:12px;">完成全部正确填空可获得 15 积分</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('drills')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('case')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 10. 案例分析 ====== -->
+<div class="section" id="section-case">
+  <div class="block-title">
+    <div class="block-num">10</div>
+    <div>
+      <h2>案例分析 Case Study</h2>
+      <div class="block-sub">综合应用 · 极目无人机真实案例</div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-badge">真实案例</span>
+      <h4 style="font-size:16px;">EAVISION J150 in Citrus Pest Control — Guangxi, China</h4>
+    </div>
+
+    <div class="case-content">
+      <p>
+        In Guangxi, China, citrus plantations cover over 7 million <em>mu</em>. The <strong>red spider mite</strong> is the primary pest, reproducing rapidly and hiding on the underside of leaves. Traditional spraying methods struggle to reach the leaf undersides, requiring weekly applications during outbreaks.
+      </p>
+      <p>
+        EAVISION drones were deployed for citrus pest control. The results demonstrated the real-world value of technical specifications:
+      </p>
+
+      <div class="case-specs">
+        <div class="case-spec-item">
+          <div class="spec-label">Control rate (3 days)</div>
+          <div class="spec-value">91.99%</div>
+        </div>
+        <div class="case-spec-item">
+          <div class="spec-label">Control rate (15 days)</div>
+          <div class="spec-value">95.24%</div>
+        </div>
+        <div class="case-spec-item">
+          <div class="spec-label">Efficiency improvement</div>
+          <div class="spec-value">15× faster than manual</div>
+        </div>
+        <div class="case-spec-item">
+          <div class="spec-label">Water savings</div>
+          <div class="spec-value">97% reduction</div>
+        </div>
+        <div class="case-spec-item">
+          <div class="spec-label">Pesticide reduction</div>
+          <div class="spec-value">20% less chemicals</div>
+        </div>
+        <div class="case-spec-item">
+          <div class="spec-label">Droplet penetration</div>
+          <div class="spec-value">Underside leaf coverage >2× industry standard</div>
+        </div>
+      </div>
+
+      <p>
+        The <strong>centrifugal atomizing nozzles</strong> produced fine droplets that penetrated the dense citrus canopy, reaching the undersides of leaves where pests hide. The <strong>terrain following</strong> feature ensured consistent spraying height on hilly orchard terrain. The <strong>obstacle avoidance</strong> system allowed safe operation around trees.
+      </p>
+      <p>
+        This case shows how technical parameters — droplet size, spray width, obstacle avoidance — translate into measurable benefits: higher control rates, less pesticide, less water, and safer operations.
+      </p>
+    </div>
+
+    <div class="case-match-wrap">
+      <div class="match-title">📌 将右侧对应英文术语拖拽至正确位置。</div>
+      <div class="match-container">
+        <div class="match-grid">
+          <div class="match-row">
+            <div class="match-label-col">山地 / 丘陵果园<br><span>Hilly Orchard</span></div>
+            <div class="match-card" data-correct="terrain">
+              <img src="地形跟随.webp" alt="地形跟随" />
+              <div class="match-info">
+                <p class="match-desc">坡度较大的果园，自动调节飞行高度，保持喷洒距离一致。</p>
+                <div class="match-drop" data-match="terrain">
+                  <span class="match-drop-placeholder">拖入英文术语</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="match-label-col">复杂障碍环境<br><span>Complex Obstacle Site</span></div>
+            <div class="match-card" data-correct="obstacle">
+              <img src="避障.webp" alt="避障系统" />
+              <div class="match-info">
+                <p class="match-desc">电线、树木密集的环境，自动绕障，保障飞行安全。</p>
+                <div class="match-drop" data-match="obstacle">
+                  <span class="match-drop-placeholder">拖入英文术语</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="match-label-col">精细均匀喷洒<br><span>Precision Spraying</span></div>
+            <div class="match-card" data-correct="atomizing">
+              <img src="雾化系统.jpg" alt="雾化系统" />
+              <div class="match-info">
+                <p class="match-desc">密植作物需要均匀雾化覆盖，雾滴粒径可调。</p>
+                <div class="match-drop" data-match="atomizing">
+                  <span class="match-drop-placeholder">拖入英文术语</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-options-panel">
+          <div class="match-options-title">选项</div>
+          <div class="match-options" id="matchOptions">
+            <div class="match-option" draggable="true" data-key="terrain">Terrain Following Function</div>
+            <div class="match-option" draggable="true" data-key="obstacle">Obstacle Avoidance System</div>
+            <div class="match-option" draggable="true" data-key="atomizing">Centrifugal Atomizing Nozzle</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-actions">
+        <button class="match-btn primary" onclick="checkMatch()">✓ 提交</button>
+        <button class="match-btn" onclick="resetMatch()">↺ 重置</button>
+      </div>
+      <div class="match-tip">💡 若需要修改答案项，可鼠标左击选中答案项拖回选项栏</div>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('roleplay')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('enhancement')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 11. 能力提升模块 ====== -->
+<div class="section" id="section-enhancement">
+  <div class="block-title">
+    <div class="block-num">11</div>
+    <div>
+      <h2>能力提升模块 Ability Enhancement</h2>
+      <div class="block-sub">分层教学 · 基础巩固 → 能力提升</div>
+    </div>
+  </div>
+
+  <div class="enhancement-tabs">
+    <div class="enhancement-tab active" onclick="switchTab('grammar')">语法充电站</div>
+    <div class="enhancement-tab" onclick="switchTab('writing')">写作训练营</div>
+    <div class="enhancement-tab" onclick="switchTab('reading')">拓展阅读</div>
+  </div>
+
+  <!-- 语法充电站 -->
+  <div class="enhancement-content active" id="tab-grammar">
+    <div class="exercise-card">
+      <div class="ex-header">
+        <div class="ex-title">Grammar Boost: Passive Voice in Technical Documents</div>
+        <div class="ex-type">语法</div>
+      </div>
+
+      <div class="grammar-box">
+        <h5>📖 语法要点</h5>
+        <p>
+          在技术文档中，<strong>被动语态 (Passive Voice)</strong> 被广泛使用，因为它强调的是<strong>动作本身和承受者</strong>，而不是执行者。这在描述产品功能和操作步骤时非常常见。
+        </p>
+        <p style="margin-top:10px;">
+          <strong>结构：</strong>be + past participle (过去分词)<br>
+          <strong>例句：</strong>
+        </p>
+        <div class="example">
+          • The drone <strong>is equipped with</strong> 360-degree obstacle avoidance. (无人机配备360度避障系统。)<br>
+          • Droplet size <strong>can be adjusted</strong> from 10 to 300 μm. (雾滴粒径可调节至10-300微米。)<br>
+          • The battery <strong>is fully charged</strong> in 9 minutes. (电池在9分钟内充满。)<br>
+          • The nozzle lifespan <strong>has been doubled</strong>. (喷头寿命已翻倍。)
+        </div>
+      </div>
+
+      <div style="font-size:14px;font-weight:600;margin:16px 0 10px;">练习：将下列主动句改为被动句</div>
+
+      <div class="drill-card">
+        <div style="font-size:14px;margin-bottom:8px;">
+          <strong>1.</strong> The engineer adjusts the droplet size for different crops.
+        </div>
+        <input type="text" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;margin-top:8px;" placeholder="Type the passive voice sentence..." id="grammarAns1">
+        <div style="font-size:12px;color:var(--success);margin-top:6px;display:none;" id="grammarAns1Hint">💡 参考答案：The droplet size is adjusted for different crops.</div>
+        <button class="cloze-hint-btn" style="margin-top:8px;" onclick="document.getElementById('grammarAns1Hint').style.display='block';">查看答案</button>
+      </div>
+
+      <div class="drill-card">
+        <div style="font-size:14px;margin-bottom:8px;">
+          <strong>2.</strong> The obstacle avoidance system detects power lines at 150 meters.
+        </div>
+        <input type="text" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;margin-top:8px;" placeholder="Type the passive voice sentence..." id="grammarAns2">
+        <div style="font-size:12px;color:var(--success);margin-top:6px;display:none;" id="grammarAns2Hint">💡 参考答案：Power lines are detected at 150 meters by the obstacle avoidance system.</div>
+        <button class="cloze-hint-btn" style="margin-top:8px;" onclick="document.getElementById('grammarAns2Hint').style.display='block';">查看答案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写作训练营 -->
+  <div class="enhancement-content" id="tab-writing">
+    <div class="exercise-card">
+      <div class="ex-header">
+        <div class="ex-title">Writing Workshop: Technical Specification Summary Email</div>
+        <div class="ex-type">写作</div>
+      </div>
+
+      <div class="ex-instruction">
+        场景：展会结束后，你需要给马来西亚客户发一封邮件，总结J150的技术方案要点。<br>
+        请根据以下框架完成邮件写作，参考课文中的"Specification to Benefit"方法。
+      </div>
+
+      <div class="grammar-box" style="background:#eff6ff;border-color:#bfdbfe;">
+        <h5 style="color:#1e40af;">✉️ 邮件框架 Email Framework</h5>
+        <p style="color:#1e3a8a;">
+          <strong>Subject:</strong> EAVISION J150 Technical Solution for Your Palm Oil Plantation<br><br>
+          <strong>Dear [Customer Name],</strong><br><br>
+          Thank you for visiting our booth at the expo. Based on your requirements for 500 hectares of hilly palm oil plantation, here is a summary of the J150 solution:<br><br>
+          <strong>1. Terrain capability:</strong> [write specification → benefit]<br>
+          <strong>2. Safety:</strong> [write specification → benefit]<br>
+          <strong>3. Efficiency:</strong> [write specification → benefit]<br>
+          <strong>4. Spray quality:</strong> [write specification → benefit]<br><br>
+          Please find the detailed quotation attached. Could you confirm by [date]?<br><br>
+          <strong>Best regards,</strong><br>
+          [Your Name]
+        </p>
+      </div>
+
+      <textarea style="width:100%;min-height:200px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:14px;font-family:inherit;line-height:1.8;margin-top:16px;" placeholder="Write your email here..."></textarea>
+
+      <div style="margin-top:12px;display:flex;gap:12px;">
+        <button class="audio-btn" style="background:var(--success);" onclick="showToast('邮件已保存！','success')">保存草稿</button>
+        <button class="audio-btn" onclick="speakText('Dear Mr. Tan, thank you for visiting our booth at the expo. Based on your requirements for 500 hectares of hilly palm oil plantation, here is a summary of the J150 solution. The terrain following feature allows the drone to maintain consistent spraying height even on hilly terrain. The 360-degree obstacle avoidance system ensures safe operation around tall palm trees. The 70-liter payload means fewer refill stops. The centrifugal atomizing nozzles provide adjustable droplet sizes for different conditions. Please find the detailed quotation attached. Could you confirm by next Friday? Best regards.')">🔊 朗读范例邮件</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拓展阅读 -->
+  <div class="enhancement-content" id="tab-reading">
+    <div class="exercise-card">
+      <div class="ex-header">
+        <div class="ex-title">Extended Reading: The Future of Agricultural Drones</div>
+        <div class="ex-type">拓展阅读 · 难度：提高</div>
+      </div>
+
+      <div class="reading-toolbar">
+        <div class="toolbar-left">
+          <button class="audio-btn" id="extReadBtn" onclick="playExtReading()">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="extReadLabel">播放朗读</span>
+          </button>
+          <span class="word-count">约 350 词 · 难度：提高</span>
+        </div>
+      </div>
+
+      <div class="reading-text" style="font-size:14px;">
+        <p>
+          <strong>Beyond Spraying: AI-Powered Drone Applications in Modern Agriculture</strong>
+        </p>
+        <p>
+          The evolution of agricultural drones has moved far beyond simple pesticide spraying. Today's platforms integrate <span class="vocab-highlight" onclick="showVocabTip(event,'artificial intelligence','人工智能')">artificial intelligence</span>, computer vision, and precision navigation to perform tasks that were once thought impossible.
+        </p>
+        <p>
+          EAVISION's intelligent <span class="keyword" onclick="showKeywordTip(event,'Tasseling Detection','去雄检测','AI system identifying maize tassels with >99% accuracy')">tasseling detection</span> system, for example, uses the proprietary Fast-Eav object detection algorithm to identify maize tassels with over 99% accuracy. This technology has been adopted by six global seed giants including Syngenta, Bayer, and Corteva, with contracted areas reaching 1.826 million <em>mu</em> across more than 10 countries.
+        </p>
+        <p>
+          In Southeast Asia, <span class="keyword" onclick="showKeywordTip(event,'Palm Tree Core Positioning','油棕树树心定位','AI identifies palm tree centers with <0.5m error for precise spraying')">palm tree core positioning</span> technology enables drones to identify and locate individual palm tree centers using orthophoto analysis, achieving positioning errors under 0.5 meters. This precision allows for targeted pesticide application, reducing chemical waste and environmental impact.
+        </p>
+        <p>
+          The <span class="vocab-highlight" onclick="showVocabTip(event,'integration','整合/融合 — 将多个技术或系统结合在一起')">integration</span> of hardware and software represents the future direction of the industry. As drones become more <span class="vocab-highlight" onclick="showVocabTip(event,'autonomous','自主的 — 能够独立运行不需人工干预')">autonomous</span>, the role of the technical sales engineer evolves from demonstrating specifications to consulting on complete digital agriculture solutions.
+        </p>
+      </div>
+
+      <div style="margin-top:20px;padding:16px;background:var(--bg);border-radius:var(--radius-sm);">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">📖 导读问题 Discussion Questions:</div>
+        <p style="font-size:13px;color:var(--text-light);">1. What are the three AI-powered applications mentioned in the text?</p>
+        <p style="font-size:13px;color:var(--text-light);">2. How does palm tree core positioning technology benefit plantation owners?</p>
+        <p style="font-size:13px;color:var(--text-light);">3. According to the text, how is the role of technical sales engineers changing?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('case')">← 上一节</button>
+    <button class="nav-btn primary" onclick="goToSection('ideology')">下一节 →</button>
+  </div>
+</div>
+
+<!-- ====== 12. 思政融入 ====== -->
+<div class="section" id="section-ideology">
+  <div class="block-title">
+    <div class="block-num">12</div>
+    <div>
+      <h2>思政融入 Ideological Integration</h2>
+      <div class="block-sub">职业素养专题 · 中国智造的全球影响力</div>
+    </div>
+  </div>
+
+  <div class="ideology-card">
+    <h4>🌍 中国无人机产业的国际影响力</h4>
+    <p>
+      在本单元中，我们学习了如何用英语向海外客户讲解无人机技术方案。这些技能的背后，是中国无人机产业在全球市场的真实地位。
+    </p>
+    <p>
+      <strong>极目（EAVISION）</strong>作为中国农业无人机企业的代表，已在全球十多个国家和地区开展业务，与先正达、拜耳、巴斯夫等全球六大种业公司深度合作。极目开发的智能去雄检测系统是全球首款且唯一投入商用的同类产品，雄穗识别率超过99%。
+    </p>
+    <p>
+      <strong>大疆（DJI）</strong>在全球消费级无人机市场占据约70%的份额，其农业无人机产品也远销100多个国家和地区。中国企业不仅出口产品，更参与制定国际无人机行业标准，推动"中国智造"走向世界。
+    </p>
+    <p>
+      作为无人机应用技术专业的学生，你学习的不仅仅是英语词汇和句型——你是在为参与中国无人机产业的国际化进程做准备。当你用英语向海外客户讲解产品方案时，你代表的不仅是一家企业，更是中国智能制造的技术实力和创新精神。
+    </p>
+    <p style="margin-top:16px;font-weight:600;color:#991b1b;">
+      💡 思考：作为未来的无人机行业从业者，你如何看待"中国智造"在国际竞争中的优势与挑战？
+    </p>
+  </div>
+
+  <div class="objective-card" style="text-align:center;padding:40px;">
+    <h3 style="color:var(--success);">🎉 恭喜完成本样章学习！</h3>
+    <p style="font-size:14px;color:var(--text-light);margin-top:12px;">
+      你已完成"Technical Presentations 技术方案讲解"样章的全部内容。<br>
+      你已沿"学习指引 → 知识准备 → 技能训练 → 综合实训 → 拓展提高"的路径完成了全部学习环节。
+    </p>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:24px;">
+      <div style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--accent);" id="finalPoints">0</div>
+        <div style="font-size:12px;color:var(--text-light);">总积分</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--primary);" id="finalProgress">0%</div>
+        <div style="font-size:12px;color:var(--text-light);">完成度</div>
+      </div>
+    </div>
+    <button class="nav-btn primary" style="margin-top:24px;" onclick="goToSection('intro')">回到章节导览 ↻</button>
+  </div>
+
+  <div class="section-nav">
+    <button class="nav-btn" onclick="goToSection('enhancement')">← 上一节</button>
+    <button class="nav-btn" disabled>已到底部</button>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+
+<!-- 积分显示 -->
+<div class="points-display">
+  <div class="points-num" id="pointsNum">0</div>
+  <div class="points-label">POINTS</div>
+</div>
+
+<!-- Toast 通知 -->
+<div class="toast" id="toast"></div>
+
+<!-- 词汇悬浮提示 -->
+<div class="keyword-tooltip" id="keywordTooltip"></div>
+
+<script>
+// ========== 全局状态 ==========
+let points = 0;
+let completedSections = new Set(['intro']);
+let currentClozeBlank = null;
+let currentDialogueBlank = null;
+let matchSelected = null;
+let matchPairs = 0;
+let speechSynthesis = window.speechSynthesis || null;
+let currentUtterance = null;
+
+// ========== 术语数据 ==========
+const terminology = [
+  { en: 'Flight Endurance', cn: '续航时间', phonetic: '/flaɪt ɪnˈdjʊərəns/', example: 'The J150 has a flight endurance of 12 minutes per charge.' },
+  { en: 'Payload', cn: '载荷', phonetic: '/ˈpeɪloʊd/', example: 'The payload capacity of the J150 is 70 liters.' },
+  { en: 'Obstacle Avoidance', cn: '避障', phonetic: '/ˈɒbstəkəl əˈvɔɪdəns/', example: 'The 360° obstacle avoidance system detects objects up to 150m away.' },
+  { en: 'Spray Width', cn: '喷幅', phonetic: '/spreɪ wɪdθ/', example: 'The spray width of the J150 is 15 meters.' },
+  { en: 'Droplet Size', cn: '雾滴粒径', phonetic: '/ˈdrɒplɪt saɪz/', example: 'The adjustable droplet size ranges from 10 to 300 micrometers.' },
+  { en: 'Centrifugal Atomizing Nozzle', cn: '离心雾化喷头', phonetic: '/senˈtrɪfjuɡəl ˈætəmaɪzɪŋ ˈnɒzəl/', example: 'The centrifugal atomizing nozzles ensure even spray coverage.' },
+  { en: 'Terrain Following', cn: '仿地/地形跟随', phonetic: '/təˈreɪn ˈfɒloʊɪŋ/', example: 'Terrain following maintains consistent spraying height on hills.' },
+  { en: 'RTK', cn: '实时动态差分定位', phonetic: '/ɑːr tiː keɪ/', example: 'RTK accuracy improves mapping and positioning precision.' },
+  { en: 'Transmission Range', cn: '传输距离', phonetic: '/trænzˈmɪʃən reɪndʒ/', example: 'The long transmission range supports remote inspection operations.' },
+  { en: 'Modular Design', cn: '模块化设计', phonetic: '/ˈmɒdjʊlər dɪˈzaɪn/', example: 'The modular design makes maintenance and upgrades easier.' },
+];
+
+// ========== 初始化术语卡片 ==========
+function initFlashcards() {
+  const container = document.getElementById('flashcardContainer');
+  container.innerHTML = terminology.map((term, i) => `
+    <div class="flashcard" onclick="flipCard(this)">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="term-en">${term.en}</div>
+          <div class="term-phonetic">${term.phonetic}</div>
+          <div class="flip-hint">👆 点击翻转</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="term-cn">${term.cn}</div>
+          <div class="term-example">"${term.example}"</div>
+          <div class="term-audio"><button onclick="event.stopPropagation();speakText('${term.en}')" title="播放发音">🔊</button></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function flipCard(card) {
+  card.classList.toggle('flipped');
+}
+
+// ========== 导航 ==========
+function goToSection(sectionId) {
+  const target = document.getElementById('section-' + sectionId);
+  if (!target) return;
+  setActiveNav(sectionId);
+  if (!completedSections.has(sectionId)) {
+    completedSections.add(sectionId);
+    const navItem = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+    if (navItem) navItem.classList.add('completed');
+    addPoints(5);
+    updateProgress();
+  }
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setActiveNav(sectionId) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+  if (navItem) navItem.classList.add('active');
+}
+
+// 侧边栏导航项点击事件
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const sectionId = item.getAttribute('data-section');
+    if (sectionId) goToSection(sectionId);
+  });
+});
+
+// ========== 滚动监听（Scroll Spy） ==========
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id.replace('section-', '');
+      setActiveNav(id);
+      if (!completedSections.has(id)) {
+        completedSections.add(id);
+        const navItem = document.querySelector(`.nav-item[data-section="${id}"]`);
+        if (navItem) navItem.classList.add('completed');
+        addPoints(5);
+        updateProgress();
+      }
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+document.querySelectorAll('.section').forEach(sec => sectionObserver.observe(sec));
+
+function updateProgress() {
+  const total = 13; // including intro
+  const completed = completedSections.size;
+  const pct = Math.round((completed / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  const finalProgress = document.getElementById('finalProgress');
+  if (finalProgress) finalProgress.textContent = pct + '%';
+}
+
+// ========== 积分系统 ==========
+function addPoints(n) {
+  points += n;
+  document.getElementById('pointsNum').textContent = points;
+  const finalPoints = document.getElementById('finalPoints');
+  if (finalPoints) finalPoints.textContent = points;
+}
+
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ========== 语音播放 ==========
+function speakText(text) {
+  if (!speechSynthesis) {
+    showToast('浏览器不支持语音播放', 'error');
+    return;
+  }
+  speechSynthesis.cancel();
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.lang = 'en-US';
+  currentUtterance.rate = 0.85;
+  speechSynthesis.speak(currentUtterance);
+}
+
+function playReadingAudio() {
+  const btn = document.getElementById('readAudioBtn');
+  const label = document.getElementById('readAudioLabel');
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    label.textContent = '播放朗读';
+    return;
+  }
+  const text = document.getElementById('readingText').innerText.replace(/💡.*/, '').trim();
+  speakText(text);
+  btn.classList.add('playing');
+  label.textContent = '停止播放';
+  currentUtterance.onend = () => {
+    btn.classList.remove('playing');
+    label.textContent = '播放朗读';
+    addPoints(5);
+    showToast('朗读完成 +5积分', 'success');
+  };
+}
+
+// ========== 视听输入：真实视频 + 脚本朗读 + 字幕同步 ==========
+const VIDEO_SCRIPT = `The EAVISION J150 can reach a maximum speed of 7 metres per second. This realizes thorough coverage of the upper and middle canopy, and the lower layers of trees with a large crown width of 4 to 10 metres, bringing better efficiency and efficacy. EAVISION 360-degree 6-view fusion perception system completely solves the mist and dust interference issue and ensures stable operation even in challenging conditions. One-click takeoff allows operation in heavy fog or dusty conditions. With groundbreaking 180-degree extreme escape technology, the drone can work under large tree canopy layers, with smoother terrain following performance. High-speed obstacle avoidance works at 13.8 metres per second. The obstacle avoidance system can detect powerlines, even at 7 metres per second. It keeps the same excellent obstacle avoidance performance at night, in night flight mode. There is no need to mark obstacles; night flight fully synchronizes daytime operational functions and requirements. A newly upgraded 2K fisheye FPV and virtual gimbal technology provides a 160-degree ultra-wide field of view. Low latency and smooth imaging, with flight details visible at a glance. It is easily switched to night mode, so night-time operations are even clearer.`;
+
+// 点击脚本时间码：跳转到视频对应画面
+function seekVideo(seconds) {
+  const video = document.getElementById('lessonVideo');
+  if (!video) return;
+  if (speechSynthesis.speaking) speechSynthesis.cancel();
+  video.currentTime = seconds;
+  video.play().catch(() => {});
+  video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// 视频播放时同步高亮脚本行，并同步显示中英字幕
+function syncVideoScript() {
+  const video = document.getElementById('lessonVideo');
+  if (!video) return;
+  const lines = document.querySelectorAll('#scriptLines .script-line');
+  const subtitle = document.getElementById('videoSubtitle');
+  video.addEventListener('timeupdate', () => {
+    const t = video.currentTime;
+    let active = null;
+    lines.forEach(line => {
+      const s = parseFloat(line.dataset.start);
+      const e = parseFloat(line.dataset.end);
+      if (t >= s && t < e) active = line;
+    });
+    lines.forEach(line => line.classList.toggle('active', line === active));
+    if (active && !speechSynthesis.speaking) {
+      const en = active.querySelector('.script-en').textContent;
+      const cn = active.querySelector('.script-cn').textContent;
+      subtitle.innerHTML = en + '<span class="sub-cn">' + cn + '</span>';
+      subtitle.style.display = 'block';
+    }
+  });
+}
+
+function playVideoAudio() {
+  const btn = document.getElementById('videoAudioBtn');
+  const label = document.getElementById('videoAudioLabel');
+  const subtitle = document.getElementById('videoSubtitle');
+  const video = document.getElementById('lessonVideo');
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    label.textContent = '播放脚本朗读';
+    subtitle.style.display = 'none';
+    return;
+  }
+  if (video && !video.paused) video.pause(); // 避免视频原声与脚本朗读重叠
+  subtitle.style.display = 'block';
+  subtitle.innerHTML = '🔊 Playing the full video script...<span class="sub-cn">点击脚本任一行可跳转到视频对应画面</span>';
+  speakText(VIDEO_SCRIPT);
+  btn.classList.add('playing');
+  label.textContent = '停止朗读';
+  currentUtterance.onend = () => {
+    btn.classList.remove('playing');
+    label.textContent = '播放脚本朗读';
+    subtitle.style.display = 'none';
+    addPoints(5);
+    showToast('视听学习完成 +5积分', 'success');
+  };
+}
+
+function playClozeAudio() {
+  const btn = document.getElementById('clozeAudioBtn');
+  const label = document.getElementById('clozeAudioLabel');
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    label.textContent = '播放音频';
+    return;
+  }
+  const text = `The J150 is an all-scenario agricultural drone designed for spraying, spreading, and lifting operations. It features a 70-liter spray tank. The 360-degree obstacle avoidance system has a detection range of 150 meters. The fourth-generation CCMS nozzles deliver droplet sizes from 10 to 300 micrometers. With a 9-minute charging time, the J150 can cover up to 70 mu per charge.`;
+  speakText(text);
+  btn.classList.add('playing');
+  label.textContent = '停止播放';
+  currentUtterance.onend = () => {
+    btn.classList.remove('playing');
+    label.textContent = '播放音频';
+  };
+}
+
+function playExtReading() {
+  const btn = document.getElementById('extReadBtn');
+  const label = document.getElementById('extReadLabel');
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    label.textContent = '播放朗读';
+    return;
+  }
+  const text = document.querySelector('#tab-reading .reading-text').innerText.trim();
+  speakText(text);
+  btn.classList.add('playing');
+  label.textContent = '停止播放';
+  currentUtterance.onend = () => {
+    btn.classList.remove('playing');
+    label.textContent = '播放朗读';
+  };
+}
+
+// ========== 词汇悬浮提示 ==========
+function showKeywordTip(event, en, cn, detail) {
+  event.stopPropagation();
+  const tooltip = document.getElementById('keywordTooltip');
+  tooltip.innerHTML = `<strong>${en}</strong><br>${cn}<br><em style="opacity:0.8;">${detail}</em>`;
+  tooltip.style.display = 'block';
+  tooltip.style.left = (event.pageX + 10) + 'px';
+  tooltip.style.top = (event.pageY - 60) + 'px';
+  setTimeout(() => tooltip.style.display = 'none', 4000);
+}
+
+function showVocabTip(event, word, meaning) {
+  event.stopPropagation();
+  const tooltip = document.getElementById('keywordTooltip');
+  tooltip.innerHTML = `<strong>${word}</strong><br>${meaning}`;
+  tooltip.style.display = 'block';
+  tooltip.style.left = (event.pageX + 10) + 'px';
+  tooltip.style.top = (event.pageY - 40) + 'px';
+  setTimeout(() => tooltip.style.display = 'none', 3000);
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('keywordTooltip').style.display = 'none';
+});
+
+// ========== 讨论区检查 ==========
+function checkDiscussion(textarea) {
+  if (textarea.value.trim().length > 20 && !completedSections.has('scenario_done')) {
+    completedSections.add('scenario_done');
+    addPoints(5);
+    showToast('讨论完成 +5积分', 'success');
+  }
+}
+
+// ========== 词汇匹配练习 ==========
+function initMatching() {
+  document.querySelectorAll('#matchLeft .match-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.classList.contains('matched')) return;
+      document.querySelectorAll('#matchLeft .match-item').forEach(m => m.classList.remove('selected'));
+      item.classList.add('selected');
+      matchSelected = item;
+    });
+  });
+
+  document.querySelectorAll('#matchRight .match-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.classList.contains('matched') || !matchSelected) return;
+      const selectedCorrect = matchSelected.dataset.correct;
+      const rightVal = item.dataset.match;
+      if (selectedCorrect === rightVal) {
+        matchSelected.classList.add('matched');
+        item.classList.add('matched');
+        matchPairs++;
+        showToast('匹配正确 +2积分', 'success');
+        addPoints(2);
+        if (matchPairs === 5) {
+          showToast('全部匹配正确！+10积分', 'success');
+          addPoints(10);
+        }
+      } else {
+        matchSelected.classList.add('wrong');
+        item.classList.add('wrong');
+        setTimeout(() => {
+          matchSelected.classList.remove('wrong');
+          item.classList.remove('wrong');
+        }, 500);
+        showToast('匹配错误，再试一次', 'error');
+      }
+      matchSelected.classList.remove('selected');
+      matchSelected = null;
+    });
+  });
+}
+
+// ========== 选词填空 ==========
+function selectClozeBlank(blank) {
+  document.querySelectorAll('.cloze-blank').forEach(b => b.classList.remove('selected'));
+  blank.classList.add('selected');
+  currentClozeBlank = blank;
+}
+
+function useClozeWord(word) {
+  if (!currentClozeBlank) {
+    showToast('请先点击一个空格', 'error');
+    return;
+  }
+  currentClozeBlank.textContent = word.textContent;
+  currentClozeBlank.classList.add('filled');
+  word.classList.add('used');
+  currentClozeBlank.dataset.selected = word.textContent;
+  currentClozeBlank.classList.remove('selected');
+  currentClozeBlank = null;
+}
+
+function checkVocabCloze() {
+  let correct = 0;
+  let total = 0;
+  document.querySelectorAll('#vocabCloze .cloze-blank').forEach(blank => {
+    total++;
+    const answer = blank.dataset.answer.toLowerCase();
+    const selected = (blank.dataset.selected || '').toLowerCase();
+    if (selected === answer) {
+      blank.classList.add('correct');
+      blank.classList.remove('incorrect');
+      correct++;
+    } else {
+      blank.classList.add('incorrect');
+      blank.classList.remove('correct');
+    }
+  });
+  if (correct === total) {
+    showToast(`全部正确！+10积分`, 'success');
+    addPoints(10);
+  } else {
+    showToast(`${correct}/${total} 正确，再检查一下`, 'error');
+  }
+}
+
+function checkListeningCloze() {
+  let correct = 0;
+  let total = 0;
+  document.querySelectorAll('#section-cloze .cloze-blank').forEach(blank => {
+    total++;
+    const answer = blank.dataset.answer.toLowerCase();
+    const selected = (blank.dataset.selected || '').toLowerCase();
+    if (selected === answer) {
+      blank.classList.add('correct');
+      blank.classList.remove('incorrect');
+      correct++;
+    } else {
+      blank.classList.add('incorrect');
+      blank.classList.remove('correct');
+    }
+  });
+  if (correct === total) {
+    showToast(`全部正确！+10积分`, 'success');
+    addPoints(10);
+  } else {
+    showToast(`${correct}/${total} 正确，再听一遍试试`, 'error');
+  }
+}
+
+function useHint() {
+  if (currentClozeBlank) {
+    const answer = currentClozeBlank.dataset.answer;
+    currentClozeBlank.textContent = answer.charAt(0) + '...';
+    currentClozeBlank.classList.add('filled');
+    addPoints(-3);
+    showToast('提示已使用 -3积分', 'error');
+  } else {
+    showToast('请先选择一个空格', 'error');
+  }
+}
+
+function resetVocabCloze() {
+  document.querySelectorAll('#vocabCloze .cloze-blank').forEach(blank => {
+    blank.textContent = '';
+    blank.className = 'cloze-blank';
+    blank.dataset.selected = '';
+  });
+  document.querySelectorAll('#vocabWordBank .cloze-word').forEach(word => {
+    word.classList.remove('used');
+  });
+}
+
+// ========== 选择题 ==========
+function selectQuizOption(option, quizId) {
+  const question = option.closest('.quiz-question');
+  const options = question.querySelectorAll('.quiz-option');
+  const answer = question.dataset.answer;
+  const selected = option.querySelector('.option-letter').textContent.toLowerCase();
+
+  options.forEach(o => {
+    o.classList.remove('selected', 'correct', 'incorrect');
+  });
+
+  if (selected === answer) {
+    option.classList.add('correct');
+    const feedback = question.querySelector('.quiz-feedback');
+    feedback.className = 'quiz-feedback show correct';
+    feedback.textContent = '✓ 回答正确！+3积分';
+    addPoints(3);
+  } else {
+    option.classList.add('incorrect');
+    const correctOption = question.querySelector(`.quiz-option .option-letter`);
+    options.forEach(o => {
+      if (o.querySelector('.option-letter').textContent.toLowerCase() === answer) {
+        o.classList.add('correct');
+      }
+    });
+    const feedback = question.querySelector('.quiz-feedback');
+    feedback.className = 'quiz-feedback show incorrect';
+    feedback.textContent = '✗ 答案不正确。正确答案: ' + answer.toUpperCase();
+  }
+
+  // Disable further selection
+  options.forEach(o => o.style.pointerEvents = 'none');
+}
+
+// ========== 句型操练 ==========
+function checkDrill(select, resultId) {
+  const result = document.getElementById(resultId);
+  if (select.value === 'correct') {
+    result.className = 'drill-result show';
+    result.style.background = 'var(--success-light)';
+    result.style.color = 'var(--success)';
+    result.textContent = '✓ 很好！这是正确的"参数→价值"转化。+3积分';
+    addPoints(3);
+  } else if (select.value) {
+    result.className = 'drill-result show';
+    result.style.background = 'var(--danger-light)';
+    result.style.color = 'var(--danger)';
+    result.textContent = '✗ 再想想：这个价值与参数的关系不直接，请重新选择。';
+  }
+}
+
+// ========== 角色扮演 ==========
+function selectDialogueBlank(blank) {
+  document.querySelectorAll('.blank-slot').forEach(b => b.style.background = '');
+  blank.style.background = 'var(--accent-light)';
+  currentDialogueBlank = blank;
+}
+
+function useDialogueWord(option, word) {
+  if (!currentDialogueBlank) {
+    showToast('请先点击一个空格', 'error');
+    return;
+  }
+  currentDialogueBlank.textContent = word;
+  currentDialogueBlank.dataset.selected = word;
+  currentDialogueBlank.style.background = 'var(--success-light)';
+  currentDialogueBlank.style.border = '2px solid var(--success)';
+  option.classList.add('used');
+  currentDialogueBlank = null;
+}
+
+function checkRoleplay() {
+  let correct = 0;
+  let total = 0;
+  document.querySelectorAll('.blank-slot').forEach(blank => {
+    total++;
+    const answer = blank.dataset.answer.toLowerCase();
+    const selected = (blank.dataset.selected || '').toLowerCase();
+    if (selected === answer) {
+      correct++;
+      blank.style.background = 'var(--success-light)';
+      blank.style.border = '2px solid var(--success)';
+    } else {
+      blank.style.background = 'var(--danger-light)';
+      blank.style.border = '2px solid var(--danger)';
+    }
+  });
+  if (correct === total) {
+    showToast('对话全部正确！+15积分', 'success');
+    addPoints(15);
+  } else {
+    showToast(`${correct}/${total} 正确，请检查标红处`, 'error');
+  }
+}
+
+// ========== 案例分析拖拽连线题 ==========
+let matchScored = false;
+
+function initMatch() {
+  const options = document.querySelectorAll('.match-option');
+  const drops = document.querySelectorAll('.match-drop');
+
+  // 拖拽源
+  options.forEach(opt => {
+    opt.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', opt.dataset.key);
+      opt.classList.add('dragging');
+    });
+    opt.addEventListener('dragend', () => opt.classList.remove('dragging'));
+
+    // 已放置的选项点击回收
+    opt.addEventListener('click', () => {
+      if (opt.classList.contains('placed')) {
+        returnOptionToPanel(opt);
+      }
+    });
+  });
+
+  // 投放区
+  drops.forEach(drop => {
+    drop.addEventListener('dragover', e => {
+      e.preventDefault();
+      drop.classList.add('drag-over');
+    });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      const key = e.dataTransfer.getData('text/plain');
+      const opt = document.querySelector(`.match-option[data-key="${key}"]`);
+      if (!opt) return;
+      // 如果投放区已有值，先回收
+      if (drop.classList.contains('has-value')) {
+        const existing = drop.querySelector('.match-option');
+        if (existing) returnOptionToPanel(existing);
+      }
+      // 投放区之前若在其他位置，回收旧值
+      const previousParent = opt.parentElement;
+      if (previousParent && previousParent.classList.contains('match-drop')) {
+        previousParent.classList.remove('has-value');
+        previousParent.innerHTML = '<span class="match-drop-placeholder">拖入英文术语</span>';
+      }
+      drop.innerHTML = '';
+      drop.appendChild(opt);
+      drop.classList.add('has-value');
+      opt.classList.add('placed');
+    });
+  });
+
+  // 选项面板自身可接收回收的项
+  const optionsPanel = document.getElementById('matchOptions');
+  if (optionsPanel) {
+    optionsPanel.addEventListener('dragover', e => e.preventDefault());
+    optionsPanel.addEventListener('drop', e => {
+      e.preventDefault();
+      const key = e.dataTransfer.getData('text/plain');
+      const opt = document.querySelector(`.match-option[data-key="${key}"]`);
+      if (opt) returnOptionToPanel(opt);
+    });
+  }
+}
+
+function returnOptionToPanel(opt) {
+  const panel = document.getElementById('matchOptions');
+  const drop = opt.parentElement;
+  if (drop && drop.classList.contains('match-drop')) {
+    drop.classList.remove('has-value');
+    drop.innerHTML = '<span class="match-drop-placeholder">拖入英文术语</span>';
+  }
+  opt.classList.remove('placed');
+  panel.appendChild(opt);
+}
+
+function checkMatch() {
+  const cards = document.querySelectorAll('.match-card');
+  let correct = 0;
+  cards.forEach(card => {
+    const expected = card.dataset.correct;
+    const drop = card.querySelector('.match-drop');
+    const placed = drop.querySelector('.match-option');
+    card.classList.remove('correct', 'wrong');
+    if (placed && placed.dataset.key === expected) {
+      card.classList.add('correct');
+      correct++;
+    } else {
+      card.classList.add('wrong');
+    }
+  });
+  const total = cards.length;
+  if (correct === total) {
+    showToast(`全部正确！+${total * 5}积分`, 'success');
+    if (!matchScored) {
+      addPoints(total * 5);
+      matchScored = true;
+    }
+  } else {
+    showToast(`${correct}/${total} 正确，请检查标红项`, 'error');
+  }
+}
+
+function resetMatch() {
+  const panel = document.getElementById('matchOptions');
+  document.querySelectorAll('.match-option').forEach(opt => {
+    opt.classList.remove('placed', 'dragging');
+    panel.appendChild(opt);
+  });
+  document.querySelectorAll('.match-drop').forEach(drop => {
+    drop.classList.remove('has-value', 'drag-over');
+    drop.innerHTML = '<span class="match-drop-placeholder">拖入英文术语</span>';
+  });
+  document.querySelectorAll('.match-card').forEach(card => {
+    card.classList.remove('correct', 'wrong');
+  });
+  matchScored = false;
+}
+
+// ========== 案例分析检查 ==========
+function checkCaseAnswer(textarea) {
+  if (textarea.value.trim().length > 30 && !textarea.dataset.scored) {
+    textarea.dataset.scored = 'true';
+    addPoints(5);
+    showToast('回答记录 +5积分', 'success');
+  }
+}
+
+// ========== 能力提升 Tab 切换 ==========
+function switchTab(tab) {
+  document.querySelectorAll('.enhancement-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.enhancement-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ========== 初始化 ==========
+initFlashcards();
+initMatching();
+initMatch();
+syncVideoScript();
+</script>
+
+</body>
+</html>
